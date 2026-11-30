@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generator Prompt LKPD SD</title>
+<meta name="description" content="Generator Prompt LKPD Tingkat SD">
+<meta name="theme-color" content="#121a2e">
+<link rel="icon" type="image/png" href="Mafaza_GP.png">
+<link rel="apple-touch-icon" href="Mafaza_GP.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mafaza GP">
+<meta property="og:title" content="Mafaza GP - Generator Prompt LKPD">
+<meta property="og:description" content="Generator Prompt LKPD Tingkat SD">
+<meta property="og:url" content="https://Mafaza-AI.github.io/Mafaza-LKPD-SD/">
+<meta property="og:image" content="https://Mafaza-AI.github.io/Mafaza-LKPD-SD/Mafaza_GP.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Logo Mafaza GP Generator Prompt">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mafaza GP - Generator Prompt LKPD">
+<meta name="twitter:description" content="Generator Prompt LKPD Tingkat SD">
+<meta name="twitter:image" content="https://Mafaza-AI.github.io/Mafaza-LKPD-SD/Mafaza_GP.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf6ff;--card:#fff;--ink:#1d2b3a;--mute:#566a7d;--line:#bcd9ee;--blue:#2f7fd1;--red:#d93a3a;--yellow:#b02a44;--btn:#e0323f;--green:#3da35d;--out:#fffbea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){--bg:#0c101e;--card:#121a2e;--ink:#e8edf7;--mute:#8d9bb5;--line:#26304a;--blue:#6db3f5;--red:#ff7a7a;--yellow:#b02a44;--btn:#e0323f;--green:#6fcf8c;--out:#0f1628;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font:600 28px/1.15 Fredoka,system-ui,sans-serif;margin:8px 0 4px;color:var(--blue)}
+.sub{color:var(--mute);margin:0 0 20px}
+fieldset{background:var(--card);border:2px solid var(--line);border-radius:18px;margin:0 0 14px;padding:14px 16px 16px}
+legend{font:600 17px Fredoka,system-ui,sans-serif;padding:2px 12px;background:var(--yellow);color:#fff;border-radius:999px}
+label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer}
+input[type=checkbox],input[type=radio]{margin-top:5px;accent-color:var(--blue);width:18px;height:18px;flex:none}
+input[type=text],input[type=search],input[type=number],select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:6px}
+input:focus,select:focus,button:focus-visible,textarea:focus{outline:3px solid var(--blue);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 16px}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 0}
+.sel{display:none;margin-top:8px;padding-left:2px}.sel.on{display:block}
+#blk.on{display:flex;flex-wrap:wrap;gap:8px 10px}#blk .hint{flex-basis:100%;margin:0}#blk label{font-size:14px;line-height:1.3;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px;align-items:center}#blk label input{margin-top:0}#blk label:has(input:checked){border-color:var(--blue)}
+.pg{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}.pg h3{font:600 17px Fredoka,system-ui,sans-serif;margin:0 0 8px;color:var(--blue)}.pg textarea{min-height:190px}.pg button{margin-top:8px;padding:8px 18px;font-size:15px}
+.oth{display:flex;gap:10px;align-items:center;margin-top:8px}.oth label{white-space:nowrap;padding:0}.oth input[type=text]{margin-top:0;flex:1}
+.hd{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.hd img{width:72px;height:72px;object-fit:contain;flex:none}.hd h1{margin:0 0 4px}.hd .sub{margin:0}
+label.f{display:flex;flex-direction:column;gap:2px;font-weight:600;cursor:default;padding:4px 0;margin-top:6px}label.f input,label.f select{font-weight:400}
+.sh{font:600 16px Fredoka,system-ui,sans-serif;color:var(--blue);margin:18px 0 4px;padding-top:14px;border-top:2px dashed var(--line)}legend+.sh{border:0;margin-top:0;padding-top:0}
+.pv{display:flex;gap:16px;align-items:center;border:2px dashed var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--bg)}#pvb{border:2px solid #2bc4c9;background:var(--card);border-radius:4px;flex:none}
+.oh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.oh h2{margin:0 0 8px}.cnt{text-align:right;background:var(--yellow);color:#fff;border-radius:14px;padding:4px 14px;font:600 20px/1.1 Fredoka,system-ui,sans-serif}.cnt small{display:block;font:600 11px Nunito,system-ui,sans-serif}
+.out{background:var(--out);border:2px dashed var(--blue);border-radius:18px;padding:14px;margin-top:18px}
+.out h2{font:600 20px Fredoka,system-ui,sans-serif;margin:0 0 8px}
+textarea{width:100%;min-height:340px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+button{font:600 16px Fredoka,system-ui,sans-serif;border:2px solid var(--btn);border-radius:10px;padding:10px 22px;cursor:pointer;background:var(--btn);color:#fff;transition:filter .15s}
+button:hover{filter:brightness(1.08)}
+button.alt{background:var(--bg);border-color:var(--line);color:var(--ink)}
+#st{color:var(--green);font-weight:600}
+.pg button{margin-right:8px}.ag{grid-column:1/-1;font:600 15px Fredoka,system-ui,sans-serif;color:var(--blue);margin-top:8px}.ag:first-child{margin-top:0}
+#gko{overflow-x:auto;margin-top:10px}#gko svg{max-width:100%;height:auto;display:block;margin:0 auto;border:2px solid var(--line);border-radius:8px}#gko .kj{display:none}#gko.k .kj{display:inline}
+.topb{background:var(--card);border-bottom:1px solid var(--line)}.topb .hd{max-width:760px;margin:0 auto;padding:12px 16px}.hd h1{color:#fff}.hd>div{min-width:0}
+@media (max-width:560px){.topb .hd{gap:10px;padding:10px 14px}.hd img{width:52px;height:52px}.hd h1{font-size:clamp(14px,5vw,22px);white-space:nowrap;margin:0 0 2px}.hd .sub{font-size:12.5px;line-height:1.35}}
+#yt{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:50}
+#yts,#yts:hover,#yts:focus{width:64px;height:48px;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;filter:none;display:grid;place-items:center}
+#yts svg{width:58px;height:42px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+#yts:hover svg{transform:scale(1.07)}#yts svg{transition:transform .15s}
+#yts:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}
+#ytw{display:none;width:min(300px,calc(100vw - 28px));background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+#yt.open #ytw{display:block}#yt.open #yts{display:none}#yt.max #ytw{width:min(720px,calc(100vw - 28px))}
+.ytb{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;background:var(--card);color:#fff;border-bottom:1px solid var(--line);font:600 14px Fredoka,system-ui,sans-serif}
+.ytb b{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ytb button{width:30px;height:30px;padding:0;border-radius:8px;display:grid;place-items:center}.ytb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.ytv{aspect-ratio:16/9;background:var(--card)}.ytm{margin:0;height:100%;display:grid;place-items:center;text-align:center;padding:0 22px;color:#b4c0d8;font:400 14.5px/1.55 Nunito,system-ui,sans-serif}.ytv iframe{width:100%;height:100%;border:0;display:block}#yt.min .ytv{display:none}
+@media print{#yt{display:none}}
+</style>
+</head>
+<body>
+<div class="topb"><header class="hd"><img src="Mafaza_GP.png" alt="Logo Mafaza GP" width="72" height="72"><div><h1>Generator Prompt LKPD SD</h1><p class="sub">Isi pilihan di bawah. Hasilnya satu prompt per halaman, langsung membuat gambar LKPD. Salin satu per satu ke AI gambar.</p></div></header></div>
+<div class="wrap">
+
+<fieldset><legend>Paket Siap Pakai</legend><input type="search" id="prs" placeholder="Cari paket (mis. pecahan, IPAS, kelas 4)" aria-label="Cari paket" autocomplete="off"><select id="pre" aria-label="Paket siap pakai"></select><p class="hint">Pilih satu paket untuk mengisi kelas, mata pelajaran, topik, dan aktivitas sekaligus, lalu ubah sesuai kebutuhan. <b id="prn"></b></p></fieldset>
+
+<fieldset><legend>Tema</legend>
+<label class="f">Mata Pelajaran (Kurikulum Merdeka)<select id="mp"></select></label>
+<label class="f" id="tpl" style="display:none">Topik<select id="tp"></select></label>
+<label class="f" id="tml">Ide Tema Umum<select id="tm"><option value="">Pilih tema...</option><optgroup label="Pahlawan &amp; Tokoh"><option value="Pahlawan Nasional">Pahlawan Nasional</option><option value="Tokoh Proklamasi Kemerdekaan">Tokoh Proklamasi Kemerdekaan</option><option value="Ir. Soekarno">Ir. Soekarno</option><option value="Drs. Mohammad Hatta">Drs. Mohammad Hatta</option><option value="R.A. Kartini">R.A. Kartini</option><option value="Ki Hajar Dewantara">Ki Hajar Dewantara</option><option value="Pangeran Diponegoro">Pangeran Diponegoro</option><option value="Cut Nyak Dien">Cut Nyak Dien</option><option value="Jenderal Sudirman">Jenderal Sudirman</option><option value="Dewi Sartika">Dewi Sartika</option><option value="Bung Tomo">Bung Tomo</option><option value="Kapitan Pattimura">Kapitan Pattimura</option></optgroup><optgroup label="Hewan"><option value="Binatang Peliharaan">Binatang Peliharaan</option><option value="Hewan di Kebun Binatang">Hewan di Kebun Binatang</option><option value="Hewan Laut">Hewan Laut</option><option value="Hewan Hutan">Hewan Hutan</option><option value="Hewan Ternak di Peternakan">Hewan Ternak di Peternakan</option><option value="Burung-Burung">Burung-Burung</option><option value="Serangga">Serangga</option><option value="Hewan Langka Indonesia">Hewan Langka Indonesia</option><option value="Dunia Dinosaurus">Dunia Dinosaurus</option><option value="Siklus Hidup Kupu-Kupu">Siklus Hidup Kupu-Kupu</option><option value="Siklus Hidup Katak">Siklus Hidup Katak</option></optgroup><optgroup label="Tumbuhan &amp; Alam"><option value="Bunga dan Kupu-Kupu">Bunga dan Kupu-Kupu</option><option value="Pohon dan Tumbuhan">Pohon dan Tumbuhan</option><option value="Tumbuhnya Biji Menjadi Pohon">Tumbuhnya Biji Menjadi Pohon</option><option value="Sayur dan Buah">Sayur dan Buah</option><option value="Buah-Buahan Segar">Buah-Buahan Segar</option><option value="Gunung dan Pantai">Gunung dan Pantai</option><option value="Hutan Hujan Tropis">Hutan Hujan Tropis</option></optgroup><optgroup label="Sains &amp; Angkasa"><option value="Tata Surya dan Planet">Tata Surya dan Planet</option><option value="Siklus Air">Siklus Air</option><option value="Rantai Makanan">Rantai Makanan</option><option value="Perubahan Wujud Benda">Perubahan Wujud Benda</option><option value="Cuaca dan Hujan">Cuaca dan Hujan</option><option value="Musim dan Cuaca">Musim dan Cuaca</option><option value="Siang dan Malam">Siang dan Malam</option><option value="Magnet dan Benda Ajaib">Magnet dan Benda Ajaib</option><option value="Hemat Energi">Hemat Energi</option><option value="Luar Angkasa dan Astronot">Luar Angkasa dan Astronot</option></optgroup><optgroup label="Budaya Indonesia"><option value="Pakaian Adat Nusantara">Pakaian Adat Nusantara</option><option value="Rumah Adat Indonesia">Rumah Adat Indonesia</option><option value="Tarian Daerah">Tarian Daerah</option><option value="Alat Musik Tradisional">Alat Musik Tradisional</option><option value="Makanan Khas Nusantara">Makanan Khas Nusantara</option><option value="Permainan Tradisional">Permainan Tradisional</option><option value="Batik Nusantara">Batik Nusantara</option><option value="Bendera Merah Putih">Bendera Merah Putih</option><option value="Lambang Negara Garuda Pancasila">Lambang Negara Garuda Pancasila</option><option value="Hari Kemerdekaan 17 Agustus">Hari Kemerdekaan 17 Agustus</option><option value="Hari Kartini">Hari Kartini</option><option value="Hari Pendidikan Nasional">Hari Pendidikan Nasional</option><option value="Hari Anak Nasional">Hari Anak Nasional</option></optgroup><optgroup label="Aku &amp; Lingkungan Sekitar"><option value="Keluargaku">Keluargaku</option><option value="Bagian Tubuhku">Bagian Tubuhku</option><option value="Panca Indera">Panca Indera</option><option value="Aku Anak Hebat (Emosi)">Aku Anak Hebat (Emosi)</option><option value="Rumahku Nyaman">Rumahku Nyaman</option><option value="Sekolahku">Sekolahku</option><option value="Teman Baruku">Teman Baruku</option><option value="Mainan Kesayanganku">Mainan Kesayanganku</option><option value="Kegiatan Sehari-hari">Kegiatan Sehari-hari</option></optgroup><optgroup label="Kesehatan &amp; Lingkungan"><option value="Hidup Sehat dan Bersih">Hidup Sehat dan Bersih</option><option value="Makanan Sehat dan Bergizi">Makanan Sehat dan Bergizi</option><option value="Cuci Tangan dan Sikat Gigi">Cuci Tangan dan Sikat Gigi</option><option value="Cinta Lingkungan">Cinta Lingkungan</option><option value="Daur Ulang Sampah">Daur Ulang Sampah</option><option value="Hemat Air">Hemat Air</option><option value="Keselamatan di Jalan Raya">Keselamatan di Jalan Raya</option></optgroup><optgroup label="Profesi &amp; Kendaraan"><option value="Profesi Impianku">Profesi Impianku</option><option value="Profesi di Sekitarku">Profesi di Sekitarku</option><option value="Kendaraan Darat, Laut, dan Udara">Kendaraan Darat, Laut, dan Udara</option><option value="Kendaraan Favoritku">Kendaraan Favoritku</option><option value="Petugas Pemadam Kebakaran">Petugas Pemadam Kebakaran</option></optgroup><optgroup label="Agama &amp; Karakter"><option value="Huruf Hijaiyah">Huruf Hijaiyah</option><option value="Rukun Islam">Rukun Islam</option><option value="Doa Sehari-hari">Doa Sehari-hari</option><option value="Ramadan dan Idul Fitri">Ramadan dan Idul Fitri</option><option value="Hari Besar Keagamaan">Hari Besar Keagamaan</option><option value="Berbagi dan Tolong-Menolong">Berbagi dan Tolong-Menolong</option><option value="Jujur dan Sopan Santun">Jujur dan Sopan Santun</option><option value="Gotong Royong dan Persatuan">Gotong Royong dan Persatuan</option></optgroup><optgroup label="Konsep Dasar"><option value="Warna-Warni Pelangi">Warna-Warni Pelangi</option><option value="Bentuk di Sekitarku">Bentuk di Sekitarku</option><option value="Angka dan Bilangan">Angka dan Bilangan</option><option value="Huruf dan Abjad">Huruf dan Abjad</option><option value="Besar dan Kecil">Besar dan Kecil</option><option value="Hari dan Bulan">Hari dan Bulan</option></optgroup><optgroup label="Imajinasi"><option value="Dunia Bawah Laut">Dunia Bawah Laut</option><option value="Petualangan Bajak Laut">Petualangan Bajak Laut</option><option value="Robot Ramah">Robot Ramah</option><option value="Hutan Ajaib">Hutan Ajaib</option><option value="Taman Bermain">Taman Bermain</option></optgroup><option value="__own">✏️ Ide Sendiri (ketik sendiri)</option></select></label>
+<div class="sel" id="tb"><input type="text" id="tema" placeholder="Contoh: Pahlawan Nasional – Ki Hajar Dewantara" aria-label="Tema ide sendiri"></div>
+<p class="hint">Untuk tokoh nyata, pakai fakta umum yang akurat dan periksa kembali hasilnya sebelum dicetak.</p>
+<label class="f">Kelas &amp; Usia<select id="usia"></select></label>
+</fieldset>
+
+<fieldset><legend>Jenis Aktivitas</legend>
+<div class="grid" id="akt"></div>
+<p class="hint" id="gkn"></p>
+<div class="oth"><label><input type="checkbox" id="akl"> Lainnya:</label><input type="text" id="akx" placeholder="Ketik jenis aktivitas lain..." aria-label="Aktivitas lainnya"></div>
+</fieldset>
+
+<fieldset id="gkf" style="display:none"><legend>Generator Kode (hasil pasti benar)</legend>
+<p class="hint">Hasilnya dihitung program, bukan ditebak AI. Unduh SVG lalu tempel ke lembar, atau cetak langsung.</p>
+<label class="f">Jenis<select id="gk"><option value="m">Labirin</option><option value="w">Cari Kata</option><option value="c">Teka-Teki Silang</option></select></label>
+<label class="f" id="gkm">Ukuran labirin<select id="gks"><option value="6">Mudah (6x6)</option><option value="8" selected>Sedang (8x8)</option><option value="11">Sulit (11x11)</option><option value="15">Sangat sulit (15x15)</option></select></label>
+<label class="f" id="gkwl" style="display:none">Daftar kata (satu per baris; teka-teki silang: KATA = petunjuk)<textarea id="gkw" rows="5" style="min-height:0"></textarea></label>
+<label><input type="checkbox" id="gkk"> Tampilkan kunci jawaban</label>
+<div class="bar"><button id="gkb">Buat</button><button class="alt" id="gkd">Unduh SVG</button><button class="alt" id="gkp">Cetak</button></div><p class="hint" id="gkh"></p><div id="gko"></div>
+</fieldset>
+
+<fieldset><legend>Pengaturan Halaman</legend>
+<h3 class="sh">Gaya Visual</h3>
+<select id="gv" aria-label="Gaya visual"></select><p class="hint">Pilihan menyesuaikan kelas. Kelas rendah: ceria dan lembut; kelas tinggi: lebih realistis dan informatif.</p>
+<h3 class="sh">Gaya Halaman</h3>
+<select id="gy" aria-label="Gaya halaman"><option value="p">Polos: hitam-putih, garis tebal, hemat tinta</option><option value="b" selected>Berhias: border warna-warni, ilustrasi full color</option></select>
+<div class="sel on" id="blk">
+<p class="hint">Blok yang dipakai (lengkap di halaman Profil Tokoh; Contoh Warna juga di halaman Mewarnai):</p>
+<label><input type="checkbox" class="bl" value="Contoh Warna (gambar contoh + palet 5-7 titik warna)" checked> Contoh Warna</label>
+<label><input type="checkbox" class="bl" value="Fakta Unik (4-5 kotak info beraksen warna)" checked> Fakta Unik</label>
+<label><input type="checkbox" class="bl" value="Hal-Hal Penting (3-6 kartu bergambar + 1 kalimat pendek)" checked> Hal-Hal Penting</label>
+<label><input type="checkbox" class="bl" value="Cerita Singkat (4-5 kalimat sesuai usia + ilustrasi)" checked> Cerita Singkat</label>
+</div>
+<h3 class="sh">Kolom Identitas</h3>
+<select id="idn" aria-label="Kolom identitas"><option value="Tanpa kolom">Tanpa kolom</option><option value="Nama">Nama</option><option value="Nama &amp; Kelas">Nama &amp; Kelas</option><option value="Nama, Kelas &amp; Tanggal" selected>Nama, Kelas &amp; Tanggal</option></select>
+<h3 class="sh">Branding</h3>
+<select id="br" aria-label="Branding"><option value="n" selected>Tidak</option><option value="y">Ya</option></select>
+<div class="sel" id="brb"><input type="text" id="brt" placeholder="Teks branding, mis. “Kelas Ceria – Bu Sari”"></div>
+<h3 class="sh">Bundling</h3>
+<select id="bd" aria-label="Bundling"><option value="n" selected>Tidak: jumlah halaman = jumlah aktivitas</option><option value="y">Ya: paket sampul + halaman isi</option></select>
+<div class="sel" id="bdb">
+<label class="f">Jumlah halaman isi<input type="number" id="jml" min="1" max="30" value="5"></label>
+<label><input type="checkbox" id="kunci"> Sertakan kunci jawaban untuk guru/orang tua</label>
+</div>
+</fieldset>
+
+<fieldset><legend>Pengaturan Cetak</legend>
+<label class="f">Posisi halaman<select id="or"><option value="p">Potret (Vertikal)</option><option value="l">Lanskap (Horizontal)</option></select></label>
+<label class="f">Ukuran kertas<select id="kz"><option value="A4">A4 (21,0 × 29,7 cm)</option><option value="F4">F4 (21,5 × 33,0 cm)</option><option value="Letter">Letter (21,6 × 27,9 cm)</option><option value="Square">Square (21,0 × 21,0 cm)</option></select></label>
+<div class="pv"><div id="pvb"></div><div><b id="pvt"></b><br><span id="pvd"></span></div></div>
+<p class="hint">Ukuran ini dipakai di setiap prompt halaman. Ukuran cetak presisi tetap dikunci saat layout final di software desain.</p>
+</fieldset>
+
+<div class="out"><div class="oh"><h2>Prompt per halaman</h2><div class="cnt" title="Jumlah prompt yang sudah disalin atau diunduh di browser ini"><span id="cn">0</span><small>prompt dihasilkan</small></div></div><p class="hint" id="cnt"></p><div id="cards"></div><div class="bar"><button id="cp">Salin semua</button><button class="alt" id="dl">Unduh .txt</button><span id="st" role="status"></span></div></div>
+</div>
+
+<script>
+const AK=["Belajar Huruf (tracing + lingkari gambar berawalan huruf)","Berhitung (hitung gambar, tulis jumlah)","Mengenal Bentuk (tarik garis benda ke bentuk)","Mewarnai (line art besar)","Labirin / Puzzle","Aktivitas Sains (urutkan tahap 1-4)","Jigsaw & Konstruksi (gunting-tempel)","Mencocokkan Angka (tracing + tarik garis)","Mencocokkan Huruf (besar-kecil)","Soal Tematik (emosi/karakter)","Teka-Teki Logika (memilah, mana yang beda)","Kreativitas & Seni (lengkapi gambar)","Koding (ikuti panah)","Menghubungkan Titik","Mencari Perbedaan","Menebalkan Garis","Pola & Urutan","Mengenal Warna","Besar & Kecil","Tambah & Kurang","Menulis Kata","Susun Kata","Cari Kata","Teka-Teki Silang","Cocokkan Bayangan","Menggunting Garis","Kerajinan Tangan","Benar atau Salah","Urutkan Cerita","Mengenal Waktu","Menggambar Kotak","Profil Tokoh (layout lengkap)"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const val=n=>{const e=document.getElementById(n);return e?e.value:(document.querySelector(`input[name=${n}]:checked`)||{}).value};
+const AGE=[
+{l:"Kelas 1 SD (6-7 tahun)",d:"angka sampai 20, kalimat maksimal 8 kata, instruksi singkat dan bergambar",n:10,p:4,b:"6+",u:"Kelas 1 SD",k:3,dt:10,gr:"5x5",f:0},
+{l:"Kelas 2 SD (7-8 tahun)",d:"angka sampai 100, kalimat pendek 1-2 kalimat, soal isian singkat",n:15,p:5,b:"7+",u:"Kelas 2 SD",k:4,dt:15,gr:"6x6",f:0},
+{l:"Kelas 3 SD (8-9 tahun)",d:"bilangan sampai 1.000, paragraf pendek 3-4 kalimat, soal uraian singkat",n:20,p:5,b:"8+",u:"Kelas 3 SD",k:5,dt:20,gr:"8x8",f:1},
+{l:"Kelas 4 SD (9-10 tahun)",d:"bilangan sampai 10.000, paragraf 4-5 kalimat, soal uraian dan pilihan ganda",n:20,p:6,b:"9+",u:"Kelas 4 SD",k:6,dt:25,gr:"9x9",f:1},
+{l:"Kelas 5 SD (10-11 tahun)",d:"bilangan besar, pecahan dan desimal, teks bacaan beberapa paragraf, soal analisis sederhana",n:20,p:6,b:"10+",u:"Kelas 5 SD",k:7,dt:30,gr:"10x10",f:2},
+{l:"Kelas 6 SD (11-13 tahun)",d:"pecahan, persen, data, teks bacaan beberapa paragraf, soal penalaran dan bernalar kritis",n:20,p:6,b:"11+",u:"Kelas 6 SD",k:8,dt:30,gr:"12x12",f:2}];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const ACT=[
+c=>({t:"Belajar Huruf "+c.L,x:[`Tebalkan huruf ${c.L}.`,`Lingkari gambar berawalan huruf ${c.L}.`],d:`atas: huruf besar "${c.L}"${c.A>1?` dan huruf kecil "${c.L.toLowerCase()}"`:""} sangat besar dengan 2 baris tracing putus-putus tebal. Bawah: 6 gambar kartun bertema ${c.T}, sebagian berawalan ${c.L}, sebagian tidak, untuk dilingkari. Tanpa tulisan di bawah gambar.`}),
+c=>({t:"Ayo Berhitung",x:["Hitung gambarnya, lalu tulis jumlahnya."],d:`3 baris; tiap baris berisi kelompok gambar bertema ${c.T} dengan jumlah berbeda (antara 1 dan ${c.a.n}) dan satu kotak kosong besar di kanan untuk menulis jumlah.`}),
+c=>({t:"Mengenal Bentuk",x:["Tarik garis dari benda ke bentuknya."],d:`kolom kiri: ${c.a.p} benda bertema ${c.T} dengan bentuk dasar berbeda; kolom kanan: ${c.a.p} bentuk dasar besar (lingkaran, persegi, segitiga, persegi panjang) dengan urutan diacak; titik kecil di tiap sisi untuk menarik garis. Tanpa nama bentuk.`}),
+c=>{const w=!c.po&&c.bl.includes("Contoh Warna");return{t:"Ayo Mewarnai!",x:w?["Contoh Warna"]:[],d:`satu line art hitam-putih besar memenuhi sekitar 80% halaman: tokoh atau objek utama ${c.T} dengan latar ikon tema, garis tebal, area luas mudah diwarnai.${w?' Pojok kanan atas: kotak "Contoh Warna" berisi gambar contoh berwarna kecil dan palet 5-7 titik warna.':""}`}},
+c=>({t:"Labirin Seru",x:["Bantu temukan jalannya."],d:`satu labirin ${c.A==0?"sangat sederhana dengan jalur lebar":c.A==1?"sederhana":"sedang"}; titik awal berupa tokoh ${c.T} di kiri atas, tujuan berupa benda tema di kanan bawah. Tanpa tulisan di labirin.`}),
+c=>({t:"Urutkan Gambarnya",x:["Beri nomor 1 sampai 4 sesuai urutan."],d:`4 gambar tahapan proses sederhana yang berkaitan dengan ${c.T}, urutan diacak, masing-masing dengan kotak kosong untuk menulis nomor 1-4. Tanpa teks di gambar.`}),
+c=>({t:"Gunting dan Tempel",x:["Gunting potongannya, lalu tempel pada tempatnya."],d:`atas: ilustrasi besar ${c.T} yang tidak lengkap dengan 4 kotak kosong bergaris putus-putus; bawah: 4 potongan gambar yang cocok, dibatasi garis gunting putus-putus dengan ikon gunting kecil.`}),
+c=>({t:"Cocokkan Angka",x:["Tebalkan angka, lalu tarik garis ke jumlah gambar."],d:`${c.a.p} angka besar bergaris tracing putus-putus (1 sampai ${c.a.n}) di kiri; di kanan kelompok gambar ${c.T} dengan jumlah sesuai, urutan diacak; titik penghubung di kedua sisi.`}),
+c=>({t:"Cocokkan Huruf",x:["Tarik garis dari huruf besar ke huruf kecil."],d:`${c.a.p} pasang huruf besar (kiri) dan huruf kecil (kanan, urutan diacak) dalam balon atau kotak berwarna; hiasan kecil bertema ${c.T}.`}),
+c=>({t:"Soal Tematik",x:["Lingkari wajah yang sesuai dengan gambar."],d:`3 soal bergambar bertema ${c.T}: tiap soal berisi gambar situasi kecil dan 3 wajah tokoh dengan emosi berbeda (senang, sedih, marah) untuk dilingkari. Tanpa teks tambahan.`}),
+c=>({t:"Mana yang Berbeda?",x:["Beri tanda silang pada gambar yang berbeda."],d:`${c.A<2?3:4} baris; tiap baris berisi 4 gambar bertema ${c.T}, tiga sama dan satu berbeda.`}),
+c=>({t:"Ayo Berkreasi!",x:["Lengkapi gambarnya, lalu warnai."],d:`separuh gambar ${c.T} sudah jadi, separuh lainnya berupa garis putus-putus atau kotak kosong untuk dilengkapi; area kosong besar di bawah untuk menggambar tambahan.`}),
+c=>({t:"Ayo Berkoding",x:["Ikuti panah agar tokoh sampai ke tujuan."],d:`kisi ${c.A<2?"3x3":c.A==2?"4x4":"5x5"} dengan tokoh ${c.T} di kotak mulai dan benda tema di kotak tujuan; di bawah kisi ada deretan kotak kosong untuk menggambar atau menempel panah (atas, bawah, kiri, kanan) sebagai kode, dengan satu contoh urutan panah sudah terisi. Tanpa tulisan lain.`}),
+c=>{const n=c.a.dt;return{t:"Hubungkan Titiknya",x:[`Hubungkan titik 1 sampai ${n}, lalu warnai.`],d:`gambar ${c.T} dari titik-titik bernomor 1 sampai ${n}, titik besar dan jelas, dengan ruang kosong untuk mewarnai setelah terhubung.`}},
+c=>{const k=c.a.k;return{t:"Cari Perbedaannya",x:[`Temukan ${k} perbedaan, lalu lingkari.`],d:`dua gambar ${c.T} yang hampir sama (atas dan bawah), dengan ${k} perbedaan kecil yang jelas (warna, jumlah, atau bagian yang hilang).`}},
+c=>({t:"Menebalkan Garis",x:["Tebalkan garisnya dari titik mulai."],d:`6 jalur tracing putus-putus tebal (lurus, miring, zigzag, lengkung, spiral) dengan titik mulai berpanah dan benda kecil bertema ${c.T} di ujung jalur.`}),
+c=>({t:"Lanjutkan Polanya",x:["Gambar atau warnai lanjutan polanya."],d:`${c.A<2?3:4} baris pola ${c.A<2?"AB":"AB dan ABC"} dari gambar bertema ${c.T}, tiap baris diakhiri 2 kotak kosong untuk dilengkapi.`}),
+c=>({t:"Mengenal Warna",x:["Tarik garis dari benda ke warnanya."],d:`${c.a.p} benda bertema ${c.T} berwarna jelas di kiri, ${c.a.p} lingkaran warna (merah, kuning, biru, hijau, dan lain-lain) di kanan dengan urutan diacak, titik penghubung. Tanpa nama warna.`}),
+c=>({t:"Besar atau Kecil?",x:["Lingkari yang paling besar. Silang yang paling kecil."],d:`${c.A<2?3:4} baris; tiap baris berisi 3 gambar ${c.T} dengan ukuran berbeda jelas (besar, sedang, kecil).`}),
+c=>({t:"Tambah dan Kurang",x:["Hitung gambarnya, lalu tulis hasilnya."],d:`${c.A<2?2:4} soal bergambar bertema ${c.T}: kelompok gambar digabung (atau dicoret untuk pengurangan) dengan kotak jawaban kosong; hasil maksimal ${c.a.n}.`}),
+c=>({t:"Menulis Kata",x:["Tulis kata di bawah gambar."],d:`3 gambar bertema ${c.T}, masing-masing dengan kata bertitik-titik (tracing) dan 1 baris tulis kosong di bawahnya; kata pendek sesuai usia.`}),
+c=>({t:"Susun Katanya",x:["Susun huruf menjadi kata."],d:`3 soal: gambar bertema ${c.T}, huruf acak dalam kotak kecil, dan kotak kosong berjajar sejumlah huruf untuk menyusun kata.`}),
+c=>({t:"Cari Kata",x:["Temukan kata-kata dalam kotak huruf."],d:`kisi huruf ${c.a.gr} dengan ${c.A<2?3:5} kata bertema ${c.T} tersembunyi (mendatar dan menurun), daftar kata bergambar di samping kisi.`}),
+c=>({t:"Teka-Teki Silang",x:["Isi kotak sesuai gambar."],d:`teka-teki silang sederhana dengan ${c.A<2?3:5} kata bertema ${c.T}, petunjuk berupa gambar bernomor, kotak jawaban mendatar dan menurun.`}),
+c=>({t:"Cocokkan Bayangan",x:["Tarik garis dari gambar ke bayangannya."],d:`${c.a.p} gambar berwarna bertema ${c.T} di kiri dan ${c.a.p} siluet hitam bentuk sama di kanan (urutan diacak), titik penghubung.`}),
+c=>({t:"Ayo Menggunting",x:["Gunting mengikuti garis putus-putus."],d:`${c.A<2?3:5} gambar atau strip bertema ${c.T} dengan garis gunting putus-putus tebal (lurus, zigzag, lengkung) dan ikon gunting kecil di titik mulai.`}),
+c=>({t:"Kerajinan Tangan",x:["Warnai, gunting, lalu tempel."],d:`lembar kerajinan bertema ${c.T}: bagian gambar untuk digunting (garis putus-putus), area tempel berbingkai, dan 3 langkah bergambar tanpa teks.`}),
+c=>({t:"Benar atau Salah?",x:["Beri centang jika benar, silang jika salah."],d:`${c.A<2?3:4} gambar situasi bertema ${c.T}, tiap gambar dengan dua kotak kosong (centang dan silang).`}),
+c=>({t:"Urutkan Ceritanya",x:["Beri nomor 1 sampai 4 sesuai urutan cerita."],d:`4 gambar kejadian berurutan bertema ${c.T}, diacak, masing-masing dengan kotak nomor kosong.`}),
+c=>({t:"Mengenal Waktu",x:["Tarik garis dari jam ke kegiatan."],d:`${c.a.p} jam dinding berbeda ${c.A<2?"(pagi, siang, malam sederhana)":"(jam tepat)"} dan ${c.a.p} gambar kegiatan bertema ${c.T}, titik penghubung.`}),
+c=>({t:"Gambar Mengikuti Kotak",x:["Salin gambar ke kotak di sebelahnya."],d:`gambar ${c.T} sederhana pada kisi ${c.A<2?"4x4":"6x6"} di kiri, kisi kosong berukuran sama di kanan untuk disalin kotak demi kotak.`}),
+null];
+const prof=c=>{const U=c.T.toUpperCase();
+if(c.po)return{t:"PROFIL "+U,x:[],d:`halaman profil polos: hanya judul besar "PROFIL ${U}" di atas, kolom identitas, dan satu area aktivitas besar berupa line art tokoh atau ikon tema ${c.T} untuk diwarnai. Tanpa blok lain.`};
+const b=c.bl,x=["PROFIL",c.T,"Ayo Mengenal "+c.T,c.a.b,"Ayo Mewarnai!"],p=[`Atas: lencana usia bulat merah "${c.a.b}" di tengah-kanan; banner judul bertingkat: pita merah "PROFIL" + papan kayu nama besar biru "${c.T}" + pita kuning subjudul "Ayo Mengenal ${c.T}".`,`Tengah-kiri: kotak "Ayo Mewarnai!" berisi line art besar tokoh dengan latar bendera atau ikon tema.`];
+if(b.includes("Contoh Warna")){x.push("Contoh Warna");p.push(`Kanan atas: kotak "Contoh Warna" (gambar berwarna + palet 5-7 titik warna).`)}
+if(b.includes("Fakta Unik")){x.push("Fakta Unik");p.push(`Tengah-kanan: "Fakta Unik" 4-5 kotak info beraksen warna (ikon bulat berwarna + label + isi singkat).`)}
+if(b.includes("Hal-Hal Penting")){x.push("Hal-Hal Penting tentang "+c.T);p.push(`Bawah tengah: "Hal-Hal Penting tentang ${c.T}" berisi 3-6 kartu bergambar berjajar + 1 kalimat pendek tiap kartu.`)}
+if(b.includes("Cerita Singkat")){x.push("Cerita Singkat");p.push(`Bawah: "Cerita Singkat" balon teks putih di tengah (4-5 kalimat sesuai usia), ilustrasi di kiri dan kanan.`)}
+p.push('Latar langit biru, awan, rumput hijau, bunga putih. Isi fakta, kartu, dan cerita hanya fakta umum yang akurat (nama, tanggal lahir, jabatan, jasa); jika ragu tulis "[perlu diverifikasi]"; jangan mengarang.');
+return{t:"Profil "+c.T,x,d:p.join(" ")}};
+ACT[31]=prof;
+AK.push("Lainnya");ACT[32]=c=>{const k=$("#akx").value.trim()||"[isi aktivitas]";return{t:k,x:[],d:`aktivitas "${k}" bertema ${c.T}, dirancang sesuai usia: area kerja besar, gambar pendukung bertema, dan kotak jawaban atau garis tulis seperlunya.`}};
+
+const DM=[["Pendidikan Agama dan Budi Pekerti", "Rukun Islam|Huruf Hijaiyah|Doa Sehari-hari|Akhlak Terpuji|Mengenal Allah dan Ciptaan-Nya", "Asmaul Husna|Kisah Nabi|Salat dan Bersuci|Puasa Ramadan|Kejujuran dan Amanah", "Rukun Iman|Zakat dan Sedekah|Haji dan Umrah|Toleransi Beragama|Hidup Damai dan Saling Memaafkan"],
+["Pendidikan Pancasila", "Simbol dan Sila Pancasila|Aturan di Rumah dan Sekolah|Hak dan Kewajiban|Aku Cinta Indonesia|Gotong Royong di Lingkungan Sekitar", "Norma di Masyarakat|Keragaman Suku dan Budaya|Bhinneka Tunggal Ika|Gotong Royong|Bendera dan Lagu Kebangsaan", "Hak dan Kewajiban Warga|Nilai-Nilai Pancasila|Persatuan dalam Keberagaman|Peraturan dan Hukum|Musyawarah dan Demokrasi"],
+["Bahasa Indonesia", "Mengenal Huruf dan Suku Kata|Menyusun Kata dan Kalimat|Membaca Cerita Pendek|Kosakata Benda di Sekitar|Puisi dan Pantun Anak|Cerita Fabel dan Dongeng", "Teks Deskripsi|Ide Pokok Paragraf|Kata Baku dan Tidak Baku|Puisi dan Pantun|Teks Prosedur|Teks Berita dan Wawancara", "Teks Narasi dan Cerita|Kalimat Efektif|Surat dan Pidato|Majas dan Peribahasa|Teks Eksplanasi|Laporan Pengamatan"],
+["Matematika", "Bilangan dan Nilai Tempat|Penjumlahan dan Pengurangan|Bangun Datar dan Bangun Ruang|Pengukuran Panjang dan Waktu|Mengenal Uang|Pola Bilangan|Data dan Piktogram", "Perkalian dan Pembagian|Pecahan|Keliling dan Luas|Pengukuran Berat dan Sudut|Bilangan Cacah dan Operasinya|Data dan Diagram|Bangun Ruang dan Simetri", "Pecahan, Desimal, dan Persen|Volume Bangun Ruang|Data dan Diagram|Kecepatan dan Skala|Bilangan Bulat dan Operasinya|Rasio dan Perbandingan|Jaring-Jaring dan Luas Gabungan"],
+["IPAS", "", "Makhluk Hidup dan Lingkungannya|Wujud Benda dan Perubahannya|Siklus Air dan Cuaca|Sumber dan Perubahan Energi|Kenampakan Alam Indonesia|Bagian Tubuh Tumbuhan dan Hewan|Gaya dan Gerak|Bunyi dan Cahaya|Peta dan Arah Mata Angin|Keragaman Budaya dan Kearifan Lokal|Kegiatan Ekonomi di Sekitarku", "Sistem Pencernaan dan Pernapasan|Rantai dan Jaring Makanan|Listrik dan Rangkaian|Tata Surya|Kerajaan dan Sejarah Nusantara|Wujud Zat dan Perubahannya|Bumi dan Perubahannya|Ekosistem dan Pelestarian Lingkungan|Perdagangan dan Kegiatan Ekonomi|Persatuan dan Peran Tokoh Bangsa"],
+["PJOK", "Gerak Dasar|Kebugaran dan Permainan|Kebersihan Diri|Permainan Tradisional", "Permainan Bola Kecil|Senam Lantai|Hidup Sehat dan Gizi|Senam Irama", "Atletik|Permainan Bola Besar|Kesehatan Remaja"],
+["Seni (Musik, Rupa, Teater, Tari)", "Mengenal Alat Musik|Menggambar dan Mewarnai|Tari Sederhana|Bermain Peran|Lagu Anak dan Ritme Sederhana", "Alat Musik Tradisional|Seni Batik|Tari Daerah|Kolase", "Seni Rupa Tiga Dimensi|Lagu Daerah dan Nasional|Pertunjukan Teater|Poster dan Desain"],
+["Bahasa Inggris", "Colors and Shapes|My Family|Numbers 1-20|Animals|Greetings and Introductions|School Things|Body Parts", "Daily Routine|Fruits and Food|My House and School|Time and Days|Places in Town|Clothes and Weather", "Describing People and Places|Hobbies and Sports|Jobs and Occupations|Seasons and Weather|Giving Directions|Health and Food"],
+["Koding dan Kecerdasan Artifisial (pilihan)", "", "", "Algoritma dan Urutan Langkah|Pola dan Perulangan|Mengenal Kecerdasan Artifisial|Etika Teknologi|Data dan Pola|Dekomposisi dan Abstraksi"],
+["Kokurikuler (Profil Lulusan)", "Gaya Hidup Berkelanjutan|Peduli dan Berbagi|7 Kebiasaan Anak Indonesia Hebat|Cinta Tanah Air", "Gaya Hidup Berkelanjutan|Peduli dan Berbagi|Kearifan Lokal|7 Kebiasaan Anak Indonesia Hebat|Kreasi dan Karya", "Gaya Hidup Berkelanjutan|Peduli dan Berbagi|Kearifan Lokal|7 Kebiasaan Anak Indonesia Hebat|Bangga Berbahasa dan Berbudaya|Kewirausahaan Sederhana"]];
+const GV=[["Kartun chibi ceria","kartun chibi ceria, garis tepi tegas, mata besar, ramah anak",0,5],["Flat vector modern","flat vector modern, bentuk geometris sederhana, warna solid cerah tanpa gradasi",0,5],["Watercolor lembut","ilustrasi cat air (watercolor) lembut dengan tekstur kertas, warna pastel hangat, garis tipis",0,5],["Krayon dan pensil warna","ilustrasi gaya krayon dan pensil warna buatan tangan, tekstur hangat, ramah anak",0,3],["Kartun buku pelajaran","kartun semi-realistis gaya buku pelajaran SD, proporsi wajar, garis rapi, warna natural cerah",2,5],["Komik edukasi","gaya komik edukasi dengan outline tegas, ekspresi dinamis, balon kata sederhana",2,5],["Infografis modern","infografis edukatif modern, ikon flat, diagram rapi, palet 4-5 warna, hierarki informasi jelas",3,5],["Semi-realistis ala ensiklopedia","ilustrasi semi-realistis ala ensiklopedia anak dengan detail akurat dan label rapi",3,5],["Line art teknis hitam-putih","line art hitam-putih bersih seperti diagram buku teks, garis konsisten",3,5]];
+const own=()=>$("#mp").value?$("#tp").value:$("#tm").value;
+const keep=(sel,html)=>{const v=sel.value;sel.innerHTML=html;if([...sel.options].some(o=>o.value==v))sel.value=v};
+function fillMp(){const f=AGE[$("#usia").selectedIndex].f;keep($("#mp"),'<option value="">Tema umum (tanpa mata pelajaran)</option>'+DM.filter(r=>r[1+f]).map(r=>`<option>${r[0]}</option>`).join(""));fillTp()}
+function fillTp(){const f=AGE[$("#usia").selectedIndex].f,r=DM.find(r=>r[0]==$("#mp").value);$("#tpl").style.display=r?"":"none";$("#tml").style.display=r?"none":"";if(r)keep($("#tp"),r[1+f].split("|").map(t=>`<option>${t}</option>`).join("")+'<option value="__own">✏️ Topik sendiri (ketik sendiri)</option>')}
+function fillGy(){const i=$("#usia").selectedIndex;keep($("#gv"),GV.filter(g=>i>=g[2]&&i<=g[3]).map(g=>`<option>${g[0]}</option>`).join(""))}
+
+/* ===== Aktivitas SD ===== */
+let FR=0,AKF=1;
+AK.push("Pilihan Ganda (soal pilihan A-D)","Isian Singkat (lengkapi jawaban)","Membaca dan Menjawab (teks bacaan pendek)","Soal Cerita Matematika","Perkalian dan Pembagian","Pecahan Bergambar","Mengukur dan Satuan","Bangun Datar dan Ruang","Membaca Diagram dan Data","Melabeli Gambar (tarik garis ke nama bagian)","Percobaan Sains","Diagram Alur dan Siklus","Menulis Kalimat dan Paragraf","Refleksi Diri dan Karakter","Proyek Mini Kelompok","Algoritma dan Langkah (koding)","Kosakata Inggris (cocokkan kata)");
+const q=c=>3+(c.I>>1);
+Object.assign(ACT,{
+33:c=>({t:"Pilihan Ganda",x:["Pilih satu jawaban yang paling tepat."],fr:1,d:`${q(c)} soal pilihan ganda bertema ${c.T} (${c.a.d}); tiap soal berisi pertanyaan 1-2 baris, 4 pilihan berlabel A, B, C, D dalam kotak, dan gambar kecil pendukung bila perlu. Satu jawaban benar, pengecoh masuk akal, ada ruang untuk melingkari jawaban.`}),
+34:c=>({t:"Isian Singkat",x:["Lengkapi jawabannya."],fr:1,d:`${q(c)+1} soal atau kalimat pendek bertema ${c.T} dengan titik-titik atau kotak kosong untuk satu kata atau angka; tiap soal punya gambar kecil pendukung. Tingkat: ${c.a.d}.`}),
+35:c=>({t:"Membaca dan Menjawab",x:["Baca teks, lalu jawab pertanyaan."],fr:1,d:`kotak teks bacaan ${[3,4,5,6,7,8][c.I]} kalimat bertema ${c.T} dengan 1 ilustrasi; di bawahnya ${c.I<3?3:4} pertanyaan (isi bacaan${c.I>2?", kosakata, dan kesimpulan":""}) dengan garis jawaban kosong.`}),
+36:c=>({t:"Soal Cerita Matematika",x:["Selesaikan soal cerita berikut."],fr:1,d:`${c.I<2?2:3} soal cerita bertema ${c.T}; tiap soal punya gambar situasi, 1-3 kalimat soal, dan kotak "Diketahui", "Ditanya", "Jawab" yang kosong; bilangan sesuai kelas: ${c.a.d}.`}),
+37:c=>({t:"Perkalian dan Pembagian",x:["Kerjakan soal perkalian dan pembagian."],fr:1,d:`latihan ${c.I<2?"perkalian sebagai penjumlahan berulang dengan gambar kelompok benda (2, 3, 4, 5, 10)":c.I<4?"tabel perkalian 1-10 dan pembagian sebagai kebalikannya":"perkalian dan pembagian bersusun bilangan besar"}; 6-8 soal dalam kotak rapi dengan jawaban kosong; hiasan bertema ${c.T}.`}),
+38:c=>({t:"Pecahan Bergambar",x:["Tulis pecahan dari gambar."],fr:1,d:`${c.I<3?4:5} soal pecahan: bagian diarsir pada lingkaran atau persegi panjang untuk ditulis sebagai pecahan, ${c.I<3?"lalu tarik garis ke pecahan yang sama":c.I<4?"bandingkan dengan tanda <, >, atau =, dan urutkan pecahan":"bandingkan, urutkan, dan sederhanakan pecahan"}; hiasan bertema ${c.T}.`}),
+39:c=>({t:"Mengukur dan Satuan",x:["Ukur dan tulis hasilnya."],fr:1,d:`soal mengukur bertema ${c.T}: penggaris bergambar untuk mengukur ${c.I<2?"benda dalam cm":"panjang dalam cm dan mm"}, ${c.I<3?"jam dan hari":"perubahan satuan panjang, berat, dan waktu"}; kotak jawaban kosong.`}),
+40:c=>({t:"Bangun Datar dan Ruang",x:["Kerjakan soal bangun datar dan bangun ruang."],fr:1,d:`${c.I<2?"mengenali bangun datar dan bangun ruang pada benda sekitar serta menghitung sisi dan sudutnya":"menghitung keliling dan luas bangun datar pada kisi satuan, serta mengenali jaring-jaring bangun ruang"}; 4-5 gambar bangun dengan kotak jawaban kosong; tema ${c.T}.`}),
+41:c=>({t:"Membaca Diagram dan Data",x:["Baca diagram, lalu jawab pertanyaan."],fr:1,d:`satu ${c.I<2?"piktogram":"diagram batang"} bertema ${c.T} dengan data jelas dan label seperlunya, serta ${c.I<3?3:4} pertanyaan bacaan data dengan kotak jawaban kosong.`}),
+42:c=>({t:"Melabeli Gambar",x:["Tarik garis dari nama ke bagian gambar."],fr:1,d:`satu gambar besar ${c.T} dengan 5-6 bagian bertanda titik atau panah; daftar nama bagian di samping dengan urutan diacak untuk ditarik garis atau ditulis; gambar akurat secara ilmiah.`}),
+43:c=>({t:"Percobaan Sains",x:["Ayo mencoba, amati, dan catat hasilnya."],fr:1,d:`LKPD percobaan sederhana tentang ${c.T}: kotak alat dan bahan bergambar, 3-4 langkah bergambar bernomor, kolom "Dugaanku", tabel hasil pengamatan kosong, dan kolom "Kesimpulanku".`}),
+44:c=>({t:"Diagram Alur dan Siklus",x:["Lengkapi diagram alur."],fr:1,d:`diagram alur atau siklus ${c.T} dengan 4-5 kotak tahap berpanah; sebagian kotak sudah berisi gambar dan teks pendek, sebagian kosong untuk dilengkapi; daftar pilihan kata di bawah diagram.`}),
+45:c=>({t:"Menulis Kalimat dan Paragraf",x:["Ayo menulis."],fr:1,d:`kerangka menulis bertema ${c.T}: gambar pemantik dan ${c.I<2?"3 kata kunci dengan 2 baris tulis untuk menyusun kalimat":"kotak ide pokok, 3 kalimat pendukung, dan 5-6 baris tulis untuk membuat paragraf"}.`}),
+46:c=>({t:"Refleksi Diri dan Karakter",x:["Refleksiku Hari Ini"],fr:1,d:`kolom refleksi "Hari ini aku belajar...", "Yang paling aku suka...", "Yang masih sulit...", skala 3 wajah, dan satu tantangan kebaikan bertema ${c.T}; hiasan ramah anak.`}),
+47:c=>({t:"Proyek Mini Kelompok",x:["Proyek Kelompok"],fr:1,d:`lembar proyek kelompok bertema ${c.T}: kolom nama kelompok, tujuan, alat dan bahan, langkah kerja bernomor, ruang gambar rancangan, serta kolom hasil dan presentasi.`}),
+48:c=>({t:"Algoritma dan Langkah",x:["Susun langkah dengan urutan yang benar."],fr:1,d:`soal berpikir komputasional bertema ${c.T}: kartu perintah bergambar untuk menyusun langkah (algoritma) menyelesaikan tugas harian dengan kotak nomor urutan, dan satu soal mencari kesalahan urutan.`}),
+49:c=>({t:"Kosakata Inggris",x:["Match the words with the pictures."],fr:1,d:`${c.a.p} gambar bertema ${c.T} di kiri dan ${c.a.p} kata bahasa Inggris di kanan (urutan diacak), titik penghubung; kata sederhana sesuai kelas.`})});
+const AR={0:[0,0],1:[0,1],2:[0,1],3:[0,3],5:[1,5],6:[0,2],7:[0,0],8:[0,0],9:[0,2],10:[0,3],13:[0,2],14:[0,3],15:[0,0],17:[-1,-1],18:[-1,-1],19:[0,2],20:[0,2],23:[1,5],24:[0,1],25:[0,0],29:[0,3],30:[0,1],33:[1,5],34:[1,5],36:[1,5],37:[1,5],38:[2,5],39:[1,5],40:[1,5],41:[1,5],42:[1,5],43:[2,5],44:[1,5],45:[1,5]};
+const GA=[["Literasi dan Bahasa",[0,8,35,45,20,21,22,23,49]],["Numerasi",[1,7,19,36,37,38,39,40,41,29,2,18]],["IPAS dan Pengetahuan",[5,42,43,44,28,31]],["Soal dan Latihan",[33,34,27,9]],["Logika dan Koding",[10,16,14,4,12,48,24]],["Kreativitas dan Motorik",[3,11,6,13,15,17,25,26,30]],["Karakter dan Proyek",[46,47]]];
+function renderAkt(){const i=$("#usia").selectedIndex,on=new Set(AKF?[AK[3]]:$$(".ak:checked").map(x=>x.value));AKF=0;$("#akt").innerHTML=GA.map(([g,ids])=>{const v=ids.filter(j=>{const r=AR[j]||[0,5];return i>=r[0]&&i<=r[1]});return v.length?`<div class="ag">${g}</div>`+v.map(j=>`<label><input type="checkbox" class="ak" value="${AK[j]}"${on.has(AK[j])?" checked":""}> ${AK[j].split(" (")[0]}</label>`).join(""):""}).join("")}
+/* ===== Paket siap pakai: [kelas, mapel atau "~" tema umum, topik, aktivitas] ===== */
+const GVD=["Kartun chibi ceria","Watercolor lembut","Kartun buku pelajaran","Flat vector modern","Infografis modern","Infografis modern"],SH={"Pendidikan Agama dan Budi Pekerti":"Agama","Pendidikan Pancasila":"Pancasila","Seni (Musik, Rupa, Teater, Tari)":"Seni","Koding dan Kecerdasan Artifisial (pilihan)":"Koding dan KA","Kokurikuler (Profil Lulusan)":"Kokurikuler"};
+const PRE=[
+[0, "Pendidikan Agama dan Budi Pekerti", "Rukun Islam", ["Soal Tematik", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[0, "Pendidikan Agama dan Budi Pekerti", "Huruf Hijaiyah", ["Soal Tematik", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[0, "Pendidikan Agama dan Budi Pekerti", "Doa Sehari-hari", ["Soal Tematik", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[0, "Pendidikan Agama dan Budi Pekerti", "Akhlak Terpuji", ["Soal Tematik", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[0, "Pendidikan Agama dan Budi Pekerti", "Mengenal Allah dan Ciptaan-Nya", ["Soal Tematik", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[0, "Pendidikan Pancasila", "Simbol dan Sila Pancasila", ["Mewarnai", "Benar atau Salah", "Soal Tematik", "Refleksi Diri"]],
+[0, "Pendidikan Pancasila", "Aturan di Rumah dan Sekolah", ["Soal Tematik", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[0, "Pendidikan Pancasila", "Hak dan Kewajiban", ["Soal Tematik", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[0, "Pendidikan Pancasila", "Aku Cinta Indonesia", ["Soal Tematik", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[0, "Pendidikan Pancasila", "Gotong Royong di Lingkungan Sekitar", ["Soal Tematik", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[0, "Bahasa Indonesia", "Mengenal Huruf dan Suku Kata", ["Belajar Huruf", "Mencocokkan Huruf", "Menulis Kata", "Susun Kata", "Mewarnai"]],
+[0, "Bahasa Indonesia", "Menyusun Kata dan Kalimat", ["Menulis Kata", "Susun Kata", "Mencocokkan Huruf", "Mewarnai"]],
+[0, "Bahasa Indonesia", "Membaca Cerita Pendek", ["Menulis Kata", "Susun Kata", "Mencocokkan Huruf", "Mewarnai"]],
+[0, "Bahasa Indonesia", "Kosakata Benda di Sekitar", ["Menulis Kata", "Susun Kata", "Mencocokkan Huruf", "Mewarnai"]],
+[0, "Bahasa Indonesia", "Puisi dan Pantun Anak", ["Menulis Kata", "Susun Kata", "Mencocokkan Huruf", "Mewarnai"]],
+[0, "Bahasa Indonesia", "Cerita Fabel dan Dongeng", ["Menulis Kata", "Susun Kata", "Mencocokkan Huruf", "Mewarnai"]],
+[0, "Matematika", "Bilangan dan Nilai Tempat", ["Berhitung", "Mencocokkan Angka", "Pola & Urutan", "Tambah & Kurang"]],
+[0, "Matematika", "Penjumlahan dan Pengurangan", ["Berhitung", "Mencocokkan Angka", "Pola & Urutan", "Benar atau Salah"]],
+[0, "Matematika", "Bangun Datar dan Bangun Ruang", ["Mengenal Bentuk", "Mewarnai", "Teka-Teki Logika", "Menghubungkan Titik"]],
+[0, "Matematika", "Pengukuran Panjang dan Waktu", ["Berhitung", "Mencocokkan Angka", "Pola & Urutan", "Mengenal Waktu"]],
+[0, "Matematika", "Mengenal Uang", ["Berhitung", "Mencocokkan Angka", "Pola & Urutan", "Tambah & Kurang"]],
+[0, "Matematika", "Pola Bilangan", ["Berhitung", "Mencocokkan Angka", "Pola & Urutan", "Benar atau Salah"]],
+[0, "Matematika", "Data dan Piktogram", ["Berhitung", "Mencocokkan Angka", "Pola & Urutan", "Benar atau Salah"]],
+[0, "PJOK", "Gerak Dasar", ["Urutkan Cerita", "Benar atau Salah", "Mewarnai", "Refleksi Diri"]],
+[0, "PJOK", "Kebugaran dan Permainan", ["Urutkan Cerita", "Benar atau Salah", "Mewarnai", "Refleksi Diri"]],
+[0, "PJOK", "Kebersihan Diri", ["Urutkan Cerita", "Benar atau Salah", "Mewarnai", "Refleksi Diri"]],
+[0, "PJOK", "Permainan Tradisional", ["Urutkan Cerita", "Benar atau Salah", "Mewarnai", "Refleksi Diri"]],
+[0, "Seni (Musik, Rupa, Teater, Tari)", "Mengenal Alat Musik", ["Mewarnai", "Mencari Perbedaan", "Kreativitas & Seni", "Kerajinan Tangan"]],
+[0, "Seni (Musik, Rupa, Teater, Tari)", "Menggambar dan Mewarnai", ["Mewarnai", "Kreativitas", "Kerajinan Tangan", "Benar atau Salah"]],
+[0, "Seni (Musik, Rupa, Teater, Tari)", "Tari Sederhana", ["Mewarnai", "Kreativitas", "Kerajinan Tangan", "Benar atau Salah"]],
+[0, "Seni (Musik, Rupa, Teater, Tari)", "Bermain Peran", ["Mewarnai", "Kreativitas", "Kerajinan Tangan", "Benar atau Salah"]],
+[0, "Seni (Musik, Rupa, Teater, Tari)", "Lagu Anak dan Ritme Sederhana", ["Mewarnai", "Kreativitas", "Kerajinan Tangan", "Benar atau Salah"]],
+[0, "Bahasa Inggris", "Colors and Shapes", ["Kosakata Inggris", "Mewarnai", "Cari Kata", "Menulis Kata"]],
+[0, "Bahasa Inggris", "My Family", ["Kosakata Inggris", "Mewarnai", "Cari Kata", "Menulis Kata"]],
+[0, "Bahasa Inggris", "Numbers 1-20", ["Kosakata Inggris", "Mewarnai", "Cari Kata", "Menulis Kata"]],
+[0, "Bahasa Inggris", "Animals", ["Kosakata Inggris", "Mewarnai", "Cari Kata", "Menulis Kata"]],
+[0, "Bahasa Inggris", "Greetings and Introductions", ["Kosakata Inggris", "Mewarnai", "Cari Kata", "Menulis Kata"]],
+[0, "Bahasa Inggris", "School Things", ["Kosakata Inggris", "Mewarnai", "Cari Kata", "Menulis Kata"]],
+[0, "Bahasa Inggris", "Body Parts", ["Kosakata Inggris", "Mewarnai", "Cari Kata", "Menulis Kata"]],
+[0, "Kokurikuler (Profil Lulusan)", "Gaya Hidup Berkelanjutan", ["Soal Tematik", "Urutkan Cerita", "Refleksi Diri", "Mewarnai"]],
+[0, "Kokurikuler (Profil Lulusan)", "Peduli dan Berbagi", ["Soal Tematik", "Urutkan Cerita", "Refleksi Diri", "Mewarnai"]],
+[0, "Kokurikuler (Profil Lulusan)", "7 Kebiasaan Anak Indonesia Hebat", ["Soal Tematik", "Urutkan Cerita", "Refleksi Diri", "Mewarnai"]],
+[0, "Kokurikuler (Profil Lulusan)", "Cinta Tanah Air", ["Soal Tematik", "Urutkan Cerita", "Refleksi Diri", "Mewarnai"]],
+[1, "~", "Hari Kartini", ["Profil Tokoh", "Mewarnai", "Urutkan Cerita", "Benar atau Salah", "Pola & Urutan"]],
+[1, "Pendidikan Agama dan Budi Pekerti", "Rukun Islam", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[1, "Pendidikan Agama dan Budi Pekerti", "Huruf Hijaiyah", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[1, "Pendidikan Agama dan Budi Pekerti", "Doa Sehari-hari", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[1, "Pendidikan Agama dan Budi Pekerti", "Akhlak Terpuji", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[1, "Pendidikan Agama dan Budi Pekerti", "Mengenal Allah dan Ciptaan-Nya", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[1, "Pendidikan Pancasila", "Simbol dan Sila Pancasila", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[1, "Pendidikan Pancasila", "Aturan di Rumah dan Sekolah", ["Pilihan Ganda", "Urutkan Cerita", "Benar atau Salah", "Refleksi Diri"]],
+[1, "Pendidikan Pancasila", "Hak dan Kewajiban", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[1, "Pendidikan Pancasila", "Aku Cinta Indonesia", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[1, "Pendidikan Pancasila", "Gotong Royong di Lingkungan Sekitar", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[1, "Bahasa Indonesia", "Mengenal Huruf dan Suku Kata", ["Membaca dan Menjawab", "Susun Kata", "Isian Singkat", "Urutkan Cerita"]],
+[1, "Bahasa Indonesia", "Menyusun Kata dan Kalimat", ["Membaca dan Menjawab", "Susun Kata", "Isian Singkat", "Urutkan Cerita"]],
+[1, "Bahasa Indonesia", "Membaca Cerita Pendek", ["Membaca dan Menjawab", "Isian Singkat", "Urutkan Cerita", "Menulis Kalimat"]],
+[1, "Bahasa Indonesia", "Kosakata Benda di Sekitar", ["Membaca dan Menjawab", "Susun Kata", "Isian Singkat", "Urutkan Cerita"]],
+[1, "Bahasa Indonesia", "Puisi dan Pantun Anak", ["Membaca dan Menjawab", "Susun Kata", "Isian Singkat", "Urutkan Cerita"]],
+[1, "Bahasa Indonesia", "Cerita Fabel dan Dongeng", ["Membaca dan Menjawab", "Susun Kata", "Isian Singkat", "Urutkan Cerita"]],
+[1, "Matematika", "Bilangan dan Nilai Tempat", ["Tambah & Kurang", "Soal Cerita Matematika", "Isian Singkat", "Pola & Urutan"]],
+[1, "Matematika", "Penjumlahan dan Pengurangan", ["Tambah & Kurang", "Soal Cerita Matematika", "Pola & Urutan", "Isian Singkat"]],
+[1, "Matematika", "Bangun Datar dan Bangun Ruang", ["Tambah & Kurang", "Soal Cerita Matematika", "Isian Singkat", "Membaca Diagram dan Data"]],
+[1, "Matematika", "Pengukuran Panjang dan Waktu", ["Mengukur dan Satuan", "Mengenal Waktu", "Soal Cerita Matematika", "Benar atau Salah"]],
+[1, "Matematika", "Mengenal Uang", ["Tambah & Kurang", "Soal Cerita Matematika", "Isian Singkat", "Pola & Urutan"]],
+[1, "Matematika", "Pola Bilangan", ["Tambah & Kurang", "Soal Cerita Matematika", "Isian Singkat", "Pola & Urutan"]],
+[1, "Matematika", "Data dan Piktogram", ["Tambah & Kurang", "Soal Cerita Matematika", "Isian Singkat", "Membaca Diagram dan Data"]],
+[1, "PJOK", "Gerak Dasar", ["Urutkan Cerita", "Pilihan Ganda", "Benar atau Salah", "Refleksi Diri"]],
+[1, "PJOK", "Kebugaran dan Permainan", ["Urutkan Cerita", "Pilihan Ganda", "Benar atau Salah", "Refleksi Diri"]],
+[1, "PJOK", "Kebersihan Diri", ["Urutkan Cerita", "Pilihan Ganda", "Benar atau Salah", "Refleksi Diri"]],
+[1, "PJOK", "Permainan Tradisional", ["Urutkan Cerita", "Pilihan Ganda", "Benar atau Salah", "Refleksi Diri"]],
+[1, "Seni (Musik, Rupa, Teater, Tari)", "Mengenal Alat Musik", ["Mewarnai", "Kreativitas", "Kerajinan Tangan", "Pilihan Ganda"]],
+[1, "Seni (Musik, Rupa, Teater, Tari)", "Menggambar dan Mewarnai", ["Mewarnai", "Kreativitas & Seni", "Kerajinan Tangan", "Menggambar Kotak"]],
+[1, "Seni (Musik, Rupa, Teater, Tari)", "Tari Sederhana", ["Mewarnai", "Kreativitas", "Kerajinan Tangan", "Pilihan Ganda"]],
+[1, "Seni (Musik, Rupa, Teater, Tari)", "Bermain Peran", ["Mewarnai", "Kreativitas", "Kerajinan Tangan", "Pilihan Ganda"]],
+[1, "Seni (Musik, Rupa, Teater, Tari)", "Lagu Anak dan Ritme Sederhana", ["Mewarnai", "Kreativitas", "Kerajinan Tangan", "Pilihan Ganda"]],
+[1, "Bahasa Inggris", "Colors and Shapes", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Menulis Kata"]],
+[1, "Bahasa Inggris", "My Family", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Menulis Kata"]],
+[1, "Bahasa Inggris", "Numbers 1-20", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Menulis Kata"]],
+[1, "Bahasa Inggris", "Animals", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Menulis Kata"]],
+[1, "Bahasa Inggris", "Greetings and Introductions", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Menulis Kata"]],
+[1, "Bahasa Inggris", "School Things", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Menulis Kata"]],
+[1, "Bahasa Inggris", "Body Parts", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Menulis Kata"]],
+[1, "Kokurikuler (Profil Lulusan)", "Gaya Hidup Berkelanjutan", ["Urutkan Cerita", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[1, "Kokurikuler (Profil Lulusan)", "Peduli dan Berbagi", ["Urutkan Cerita", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[1, "Kokurikuler (Profil Lulusan)", "7 Kebiasaan Anak Indonesia Hebat", ["Urutkan Cerita", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[1, "Kokurikuler (Profil Lulusan)", "Cinta Tanah Air", ["Urutkan Cerita", "Benar atau Salah", "Refleksi Diri", "Mewarnai"]],
+[2, "~", "Hari Kartini", ["Profil Tokoh", "Membaca dan Menjawab", "Urutkan Cerita", "Benar atau Salah", "Isian Singkat"]],
+[2, "~", "Pahlawan Nasional", ["Profil Tokoh", "Membaca dan Menjawab", "Urutkan Cerita", "Benar atau Salah"]],
+[2, "~", "Dewi Sartika", ["Profil Tokoh", "Membaca dan Menjawab", "Urutkan Cerita", "Benar atau Salah"]],
+[2, "Pendidikan Agama dan Budi Pekerti", "Asmaul Husna", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[2, "Pendidikan Agama dan Budi Pekerti", "Kisah Nabi", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[2, "Pendidikan Agama dan Budi Pekerti", "Salat dan Bersuci", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[2, "Pendidikan Agama dan Budi Pekerti", "Puasa Ramadan", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[2, "Pendidikan Agama dan Budi Pekerti", "Kejujuran dan Amanah", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[2, "Pendidikan Pancasila", "Norma di Masyarakat", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[2, "Pendidikan Pancasila", "Keragaman Suku dan Budaya", ["Mewarnai", "Pilihan Ganda", "Benar atau Salah", "Proyek Mini"]],
+[2, "Pendidikan Pancasila", "Bhinneka Tunggal Ika", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[2, "Pendidikan Pancasila", "Gotong Royong", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[2, "Pendidikan Pancasila", "Bendera dan Lagu Kebangsaan", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[2, "Bahasa Indonesia", "Teks Deskripsi", ["Membaca dan Menjawab", "Menulis Kalimat dan Paragraf", "Susun Kata", "Isian Singkat"]],
+[2, "Bahasa Indonesia", "Ide Pokok Paragraf", ["Membaca dan Menjawab", "Menulis Kalimat", "Isian Singkat", "Pilihan Ganda"]],
+[2, "Bahasa Indonesia", "Kata Baku dan Tidak Baku", ["Membaca dan Menjawab", "Menulis Kalimat", "Isian Singkat", "Pilihan Ganda"]],
+[2, "Bahasa Indonesia", "Puisi dan Pantun", ["Membaca dan Menjawab", "Menulis Kalimat", "Isian Singkat", "Pilihan Ganda"]],
+[2, "Bahasa Indonesia", "Teks Prosedur", ["Membaca dan Menjawab", "Menulis Kalimat", "Isian Singkat", "Pilihan Ganda"]],
+[2, "Bahasa Indonesia", "Teks Berita dan Wawancara", ["Membaca dan Menjawab", "Menulis Kalimat", "Isian Singkat", "Pilihan Ganda"]],
+[2, "Matematika", "Perkalian dan Pembagian", ["Perkalian dan Pembagian", "Soal Cerita Matematika", "Pola & Urutan", "Pilihan Ganda"]],
+[2, "Matematika", "Pecahan", ["Pecahan Bergambar", "Soal Cerita Matematika", "Isian Singkat", "Benar atau Salah"]],
+[2, "Matematika", "Keliling dan Luas", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Bangun Datar dan Ruang"]],
+[2, "Matematika", "Pengukuran Berat dan Sudut", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Mengukur dan Satuan"]],
+[2, "Matematika", "Bilangan Cacah dan Operasinya", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Benar atau Salah"]],
+[2, "Matematika", "Data dan Diagram", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Membaca Diagram dan Data"]],
+[2, "Matematika", "Bangun Ruang dan Simetri", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Bangun Datar dan Ruang"]],
+[2, "IPAS", "Makhluk Hidup dan Lingkungannya", ["Melabeli Gambar", "Mewarnai", "Pilihan Ganda", "Teka-Teki Silang"]],
+[2, "IPAS", "Wujud Benda dan Perubahannya", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Cari Kata"]],
+[2, "IPAS", "Siklus Air dan Cuaca", ["Diagram Alur dan Siklus", "Melabeli Gambar", "Aktivitas Sains", "Cari Kata"]],
+[2, "IPAS", "Sumber dan Perubahan Energi", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Cari Kata"]],
+[2, "IPAS", "Kenampakan Alam Indonesia", ["Melabeli Gambar", "Mewarnai", "Pilihan Ganda", "Cari Kata"]],
+[2, "IPAS", "Bagian Tubuh Tumbuhan dan Hewan", ["Melabeli Gambar", "Mewarnai", "Pilihan Ganda", "Cari Kata"]],
+[2, "IPAS", "Gaya dan Gerak", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Cari Kata"]],
+[2, "IPAS", "Bunyi dan Cahaya", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Cari Kata"]],
+[2, "IPAS", "Peta dan Arah Mata Angin", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[2, "IPAS", "Keragaman Budaya dan Kearifan Lokal", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[2, "IPAS", "Kegiatan Ekonomi di Sekitarku", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[2, "PJOK", "Permainan Bola Kecil", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[2, "PJOK", "Senam Lantai", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[2, "PJOK", "Hidup Sehat dan Gizi", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[2, "PJOK", "Senam Irama", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[2, "Seni (Musik, Rupa, Teater, Tari)", "Alat Musik Tradisional", ["Kreativitas", "Kerajinan Tangan", "Pola & Urutan", "Proyek Mini"]],
+[2, "Seni (Musik, Rupa, Teater, Tari)", "Seni Batik", ["Kreativitas", "Kerajinan Tangan", "Pola & Urutan", "Proyek Mini"]],
+[2, "Seni (Musik, Rupa, Teater, Tari)", "Tari Daerah", ["Kreativitas", "Kerajinan Tangan", "Pola & Urutan", "Proyek Mini"]],
+[2, "Seni (Musik, Rupa, Teater, Tari)", "Kolase", ["Kreativitas", "Kerajinan Tangan", "Pola & Urutan", "Proyek Mini"]],
+[2, "Bahasa Inggris", "Daily Routine", ["Kosakata Inggris", "Urutkan Cerita", "Cari Kata", "Isian Singkat"]],
+[2, "Bahasa Inggris", "Fruits and Food", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[2, "Bahasa Inggris", "My House and School", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[2, "Bahasa Inggris", "Time and Days", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[2, "Bahasa Inggris", "Places in Town", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[2, "Bahasa Inggris", "Clothes and Weather", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[2, "Kokurikuler (Profil Lulusan)", "Gaya Hidup Berkelanjutan", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[2, "Kokurikuler (Profil Lulusan)", "Peduli dan Berbagi", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[2, "Kokurikuler (Profil Lulusan)", "Kearifan Lokal", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[2, "Kokurikuler (Profil Lulusan)", "7 Kebiasaan Anak Indonesia Hebat", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[2, "Kokurikuler (Profil Lulusan)", "Kreasi dan Karya", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[3, "~", "Ki Hajar Dewantara", ["Profil Tokoh", "Membaca dan Menjawab", "Benar atau Salah", "Refleksi Diri"]],
+[3, "~", "Pangeran Diponegoro", ["Profil Tokoh", "Membaca dan Menjawab", "Pilihan Ganda", "Teka-Teki Silang"]],
+[3, "~", "Cut Nyak Dien", ["Profil Tokoh", "Membaca dan Menjawab", "Pilihan Ganda", "Teka-Teki Silang"]],
+[3, "~", "Kapitan Pattimura", ["Profil Tokoh", "Membaca dan Menjawab", "Pilihan Ganda", "Teka-Teki Silang"]],
+[3, "Pendidikan Agama dan Budi Pekerti", "Asmaul Husna", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Pendidikan Agama dan Budi Pekerti", "Kisah Nabi", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Pendidikan Agama dan Budi Pekerti", "Salat dan Bersuci", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Pendidikan Agama dan Budi Pekerti", "Puasa Ramadan", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Pendidikan Agama dan Budi Pekerti", "Kejujuran dan Amanah", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Pendidikan Pancasila", "Norma di Masyarakat", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Pendidikan Pancasila", "Keragaman Suku dan Budaya", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Pendidikan Pancasila", "Bhinneka Tunggal Ika", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Pendidikan Pancasila", "Gotong Royong", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Pendidikan Pancasila", "Bendera dan Lagu Kebangsaan", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[3, "Bahasa Indonesia", "Teks Deskripsi", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Teka-Teki Silang"]],
+[3, "Bahasa Indonesia", "Ide Pokok Paragraf", ["Membaca dan Menjawab", "Pilihan Ganda", "Menulis Kalimat dan Paragraf", "Susun Kata"]],
+[3, "Bahasa Indonesia", "Kata Baku dan Tidak Baku", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Teka-Teki Silang"]],
+[3, "Bahasa Indonesia", "Puisi dan Pantun", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Teka-Teki Silang"]],
+[3, "Bahasa Indonesia", "Teks Prosedur", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Teka-Teki Silang"]],
+[3, "Bahasa Indonesia", "Teks Berita dan Wawancara", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Teka-Teki Silang"]],
+[3, "Matematika", "Perkalian dan Pembagian", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Perkalian dan Pembagian"]],
+[3, "Matematika", "Pecahan", ["Pecahan Bergambar", "Soal Cerita Matematika", "Pola & Urutan", "Benar atau Salah"]],
+[3, "Matematika", "Keliling dan Luas", ["Bangun Datar dan Ruang", "Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat"]],
+[3, "Matematika", "Pengukuran Berat dan Sudut", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Mengukur dan Satuan"]],
+[3, "Matematika", "Bilangan Cacah dan Operasinya", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Teka-Teki Logika"]],
+[3, "Matematika", "Data dan Diagram", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Membaca Diagram dan Data"]],
+[3, "Matematika", "Bangun Ruang dan Simetri", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Bangun Datar dan Ruang"]],
+[3, "IPAS", "Makhluk Hidup dan Lingkungannya", ["Melabeli Gambar", "Diagram Alur dan Siklus", "Pilihan Ganda", "Isian Singkat"]],
+[3, "IPAS", "Wujud Benda dan Perubahannya", ["Percobaan Sains", "Diagram Alur dan Siklus", "Benar atau Salah", "Cari Kata"]],
+[3, "IPAS", "Siklus Air dan Cuaca", ["Aktivitas Sains", "Diagram Alur dan Siklus", "Benar atau Salah", "Cari Kata"]],
+[3, "IPAS", "Sumber dan Perubahan Energi", ["Melabeli Gambar", "Pilihan Ganda", "Teka-Teki Silang", "Refleksi Diri"]],
+[3, "IPAS", "Kenampakan Alam Indonesia", ["Melabeli Gambar", "Diagram Alur dan Siklus", "Pilihan Ganda", "Isian Singkat"]],
+[3, "IPAS", "Bagian Tubuh Tumbuhan dan Hewan", ["Melabeli Gambar", "Diagram Alur dan Siklus", "Pilihan Ganda", "Isian Singkat"]],
+[3, "IPAS", "Gaya dan Gerak", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[3, "IPAS", "Bunyi dan Cahaya", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[3, "IPAS", "Peta dan Arah Mata Angin", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[3, "IPAS", "Keragaman Budaya dan Kearifan Lokal", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[3, "IPAS", "Kegiatan Ekonomi di Sekitarku", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[3, "PJOK", "Permainan Bola Kecil", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[3, "PJOK", "Senam Lantai", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[3, "PJOK", "Hidup Sehat dan Gizi", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[3, "PJOK", "Senam Irama", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[3, "Seni (Musik, Rupa, Teater, Tari)", "Alat Musik Tradisional", ["Kreativitas", "Kerajinan Tangan", "Pola & Urutan", "Proyek Mini"]],
+[3, "Seni (Musik, Rupa, Teater, Tari)", "Seni Batik", ["Mewarnai", "Kreativitas & Seni", "Pola & Urutan", "Proyek Mini"]],
+[3, "Seni (Musik, Rupa, Teater, Tari)", "Tari Daerah", ["Kreativitas", "Kerajinan Tangan", "Pola & Urutan", "Proyek Mini"]],
+[3, "Seni (Musik, Rupa, Teater, Tari)", "Kolase", ["Kreativitas", "Kerajinan Tangan", "Pola & Urutan", "Proyek Mini"]],
+[3, "Bahasa Inggris", "Daily Routine", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[3, "Bahasa Inggris", "Fruits and Food", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[3, "Bahasa Inggris", "My House and School", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[3, "Bahasa Inggris", "Time and Days", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[3, "Bahasa Inggris", "Places in Town", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[3, "Bahasa Inggris", "Clothes and Weather", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[3, "Kokurikuler (Profil Lulusan)", "Gaya Hidup Berkelanjutan", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[3, "Kokurikuler (Profil Lulusan)", "Peduli dan Berbagi", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[3, "Kokurikuler (Profil Lulusan)", "Kearifan Lokal", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[3, "Kokurikuler (Profil Lulusan)", "7 Kebiasaan Anak Indonesia Hebat", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[3, "Kokurikuler (Profil Lulusan)", "Kreasi dan Karya", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[4, "~", "Tokoh Proklamasi Kemerdekaan", ["Profil Tokoh", "Membaca dan Menjawab", "Pilihan Ganda", "Isian Singkat"]],
+[4, "~", "Ir. Soekarno", ["Profil Tokoh", "Membaca dan Menjawab", "Pilihan Ganda", "Isian Singkat"]],
+[4, "~", "Drs. Mohammad Hatta", ["Profil Tokoh", "Membaca dan Menjawab", "Pilihan Ganda", "Isian Singkat"]],
+[4, "Pendidikan Agama dan Budi Pekerti", "Rukun Iman", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[4, "Pendidikan Agama dan Budi Pekerti", "Zakat dan Sedekah", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[4, "Pendidikan Agama dan Budi Pekerti", "Haji dan Umrah", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[4, "Pendidikan Agama dan Budi Pekerti", "Toleransi Beragama", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[4, "Pendidikan Agama dan Budi Pekerti", "Hidup Damai dan Saling Memaafkan", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[4, "Pendidikan Pancasila", "Hak dan Kewajiban Warga", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[4, "Pendidikan Pancasila", "Nilai-Nilai Pancasila", ["Pilihan Ganda", "Isian Singkat", "Proyek Mini", "Refleksi Diri"]],
+[4, "Pendidikan Pancasila", "Persatuan dalam Keberagaman", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[4, "Pendidikan Pancasila", "Peraturan dan Hukum", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[4, "Pendidikan Pancasila", "Musyawarah dan Demokrasi", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[4, "Bahasa Indonesia", "Teks Narasi dan Cerita", ["Membaca dan Menjawab", "Urutkan Cerita", "Menulis Kalimat dan Paragraf", "Isian Singkat"]],
+[4, "Bahasa Indonesia", "Kalimat Efektif", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[4, "Bahasa Indonesia", "Surat dan Pidato", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[4, "Bahasa Indonesia", "Majas dan Peribahasa", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[4, "Bahasa Indonesia", "Teks Eksplanasi", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[4, "Bahasa Indonesia", "Laporan Pengamatan", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[4, "Matematika", "Pecahan, Desimal, dan Persen", ["Pecahan Bergambar", "Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat"]],
+[4, "Matematika", "Volume Bangun Ruang", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Bangun Datar dan Ruang"]],
+[4, "Matematika", "Data dan Diagram", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Membaca Diagram dan Data"]],
+[4, "Matematika", "Kecepatan dan Skala", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Pola & Urutan"]],
+[4, "Matematika", "Bilangan Bulat dan Operasinya", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Pola & Urutan"]],
+[4, "Matematika", "Rasio dan Perbandingan", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Pola & Urutan"]],
+[4, "Matematika", "Jaring-Jaring dan Luas Gabungan", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Bangun Datar dan Ruang"]],
+[4, "IPAS", "Sistem Pencernaan dan Pernapasan", ["Melabeli Gambar", "Diagram Alur dan Siklus", "Pilihan Ganda", "Teka-Teki Silang"]],
+[4, "IPAS", "Rantai dan Jaring Makanan", ["Diagram Alur dan Siklus", "Benar atau Salah", "Cari Kata", "Isian Singkat"]],
+[4, "IPAS", "Listrik dan Rangkaian", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[4, "IPAS", "Tata Surya", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[4, "IPAS", "Kerajaan dan Sejarah Nusantara", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[4, "IPAS", "Wujud Zat dan Perubahannya", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[4, "IPAS", "Bumi dan Perubahannya", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[4, "IPAS", "Ekosistem dan Pelestarian Lingkungan", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[4, "IPAS", "Perdagangan dan Kegiatan Ekonomi", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[4, "IPAS", "Persatuan dan Peran Tokoh Bangsa", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[4, "PJOK", "Atletik", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[4, "PJOK", "Permainan Bola Besar", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[4, "PJOK", "Kesehatan Remaja", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[4, "Seni (Musik, Rupa, Teater, Tari)", "Seni Rupa Tiga Dimensi", ["Kreativitas", "Kerajinan Tangan", "Pilihan Ganda", "Proyek Mini"]],
+[4, "Seni (Musik, Rupa, Teater, Tari)", "Lagu Daerah dan Nasional", ["Kreativitas", "Kerajinan Tangan", "Pilihan Ganda", "Proyek Mini"]],
+[4, "Seni (Musik, Rupa, Teater, Tari)", "Pertunjukan Teater", ["Kreativitas", "Kerajinan Tangan", "Pilihan Ganda", "Proyek Mini"]],
+[4, "Seni (Musik, Rupa, Teater, Tari)", "Poster dan Desain", ["Kreativitas", "Kerajinan Tangan", "Pilihan Ganda", "Proyek Mini"]],
+[4, "Bahasa Inggris", "Describing People and Places", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[4, "Bahasa Inggris", "Hobbies and Sports", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[4, "Bahasa Inggris", "Jobs and Occupations", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[4, "Bahasa Inggris", "Seasons and Weather", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[4, "Bahasa Inggris", "Giving Directions", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[4, "Bahasa Inggris", "Health and Food", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[4, "Koding dan Kecerdasan Artifisial (pilihan)", "Algoritma dan Urutan Langkah", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[4, "Koding dan Kecerdasan Artifisial (pilihan)", "Pola dan Perulangan", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[4, "Koding dan Kecerdasan Artifisial (pilihan)", "Mengenal Kecerdasan Artifisial", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[4, "Koding dan Kecerdasan Artifisial (pilihan)", "Etika Teknologi", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[4, "Koding dan Kecerdasan Artifisial (pilihan)", "Data dan Pola", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[4, "Koding dan Kecerdasan Artifisial (pilihan)", "Dekomposisi dan Abstraksi", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[4, "Kokurikuler (Profil Lulusan)", "Gaya Hidup Berkelanjutan", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[4, "Kokurikuler (Profil Lulusan)", "Peduli dan Berbagi", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[4, "Kokurikuler (Profil Lulusan)", "Kearifan Lokal", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[4, "Kokurikuler (Profil Lulusan)", "7 Kebiasaan Anak Indonesia Hebat", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[4, "Kokurikuler (Profil Lulusan)", "Bangga Berbahasa dan Berbudaya", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[4, "Kokurikuler (Profil Lulusan)", "Kewirausahaan Sederhana", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[5, "~", "Hari Kemerdekaan 17 Agustus", ["Profil Tokoh", "Membaca dan Menjawab", "Teka-Teki Silang", "Refleksi Diri"]],
+[5, "~", "Bung Tomo", ["Profil Tokoh", "Membaca dan Menjawab", "Pilihan Ganda", "Isian Singkat"]],
+[5, "~", "Jenderal Sudirman", ["Profil Tokoh", "Membaca dan Menjawab", "Pilihan Ganda", "Isian Singkat"]],
+[5, "~", "Pahlawan Nasional", ["Profil Tokoh", "Membaca dan Menjawab", "Pilihan Ganda", "Isian Singkat"]],
+[5, "Pendidikan Agama dan Budi Pekerti", "Rukun Iman", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Pendidikan Agama dan Budi Pekerti", "Zakat dan Sedekah", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Pendidikan Agama dan Budi Pekerti", "Haji dan Umrah", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Pendidikan Agama dan Budi Pekerti", "Toleransi Beragama", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Pendidikan Agama dan Budi Pekerti", "Hidup Damai dan Saling Memaafkan", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Pendidikan Pancasila", "Hak dan Kewajiban Warga", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Pendidikan Pancasila", "Nilai-Nilai Pancasila", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Pendidikan Pancasila", "Persatuan dalam Keberagaman", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Pendidikan Pancasila", "Peraturan dan Hukum", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Pendidikan Pancasila", "Musyawarah dan Demokrasi", ["Pilihan Ganda", "Membaca dan Menjawab", "Refleksi Diri", "Proyek Mini"]],
+[5, "Bahasa Indonesia", "Teks Narasi dan Cerita", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[5, "Bahasa Indonesia", "Kalimat Efektif", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[5, "Bahasa Indonesia", "Surat dan Pidato", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[5, "Bahasa Indonesia", "Majas dan Peribahasa", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[5, "Bahasa Indonesia", "Teks Eksplanasi", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[5, "Bahasa Indonesia", "Laporan Pengamatan", ["Membaca dan Menjawab", "Menulis Kalimat", "Pilihan Ganda", "Isian Singkat"]],
+[5, "Matematika", "Pecahan, Desimal, dan Persen", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Pecahan Bergambar"]],
+[5, "Matematika", "Volume Bangun Ruang", ["Bangun Datar dan Ruang", "Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat"]],
+[5, "Matematika", "Data dan Diagram", ["Membaca Diagram dan Data", "Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat"]],
+[5, "Matematika", "Kecepatan dan Skala", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Benar atau Salah"]],
+[5, "Matematika", "Bilangan Bulat dan Operasinya", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Benar atau Salah"]],
+[5, "Matematika", "Rasio dan Perbandingan", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Benar atau Salah"]],
+[5, "Matematika", "Jaring-Jaring dan Luas Gabungan", ["Soal Cerita Matematika", "Pilihan Ganda", "Isian Singkat", "Bangun Datar dan Ruang"]],
+[5, "IPAS", "Sistem Pencernaan dan Pernapasan", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[5, "IPAS", "Rantai dan Jaring Makanan", ["Melabeli Gambar", "Diagram Alur dan Siklus", "Pilihan Ganda", "Isian Singkat"]],
+[5, "IPAS", "Listrik dan Rangkaian", ["Percobaan Sains", "Melabeli Gambar", "Pilihan Ganda", "Isian Singkat"]],
+[5, "IPAS", "Tata Surya", ["Melabeli Gambar", "Diagram Alur dan Siklus", "Pilihan Ganda", "Teka-Teki Silang", "Cari Kata"]],
+[5, "IPAS", "Kerajaan dan Sejarah Nusantara", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[5, "IPAS", "Wujud Zat dan Perubahannya", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[5, "IPAS", "Bumi dan Perubahannya", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[5, "IPAS", "Ekosistem dan Pelestarian Lingkungan", ["Melabeli Gambar", "Percobaan Sains", "Pilihan Ganda", "Isian Singkat"]],
+[5, "IPAS", "Perdagangan dan Kegiatan Ekonomi", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[5, "IPAS", "Persatuan dan Peran Tokoh Bangsa", ["Membaca dan Menjawab", "Urutkan Cerita", "Pilihan Ganda", "Proyek Mini"]],
+[5, "PJOK", "Atletik", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[5, "PJOK", "Permainan Bola Besar", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[5, "PJOK", "Kesehatan Remaja", ["Pilihan Ganda", "Benar atau Salah", "Isian Singkat", "Refleksi Diri"]],
+[5, "Seni (Musik, Rupa, Teater, Tari)", "Seni Rupa Tiga Dimensi", ["Kreativitas", "Kerajinan Tangan", "Pilihan Ganda", "Proyek Mini"]],
+[5, "Seni (Musik, Rupa, Teater, Tari)", "Lagu Daerah dan Nasional", ["Kreativitas", "Kerajinan Tangan", "Pilihan Ganda", "Proyek Mini"]],
+[5, "Seni (Musik, Rupa, Teater, Tari)", "Pertunjukan Teater", ["Kreativitas", "Kerajinan Tangan", "Pilihan Ganda", "Proyek Mini"]],
+[5, "Seni (Musik, Rupa, Teater, Tari)", "Poster dan Desain", ["Kreativitas", "Kerajinan Tangan", "Pilihan Ganda", "Proyek Mini"]],
+[5, "Bahasa Inggris", "Describing People and Places", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[5, "Bahasa Inggris", "Hobbies and Sports", ["Kosakata Inggris", "Isian Singkat", "Cari Kata", "Menulis Kalimat dan Paragraf"]],
+[5, "Bahasa Inggris", "Jobs and Occupations", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[5, "Bahasa Inggris", "Seasons and Weather", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[5, "Bahasa Inggris", "Giving Directions", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[5, "Bahasa Inggris", "Health and Food", ["Kosakata Inggris", "Cari Kata", "Isian Singkat", "Membaca dan Menjawab"]],
+[5, "Koding dan Kecerdasan Artifisial (pilihan)", "Algoritma dan Urutan Langkah", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[5, "Koding dan Kecerdasan Artifisial (pilihan)", "Pola dan Perulangan", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[5, "Koding dan Kecerdasan Artifisial (pilihan)", "Mengenal Kecerdasan Artifisial", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[5, "Koding dan Kecerdasan Artifisial (pilihan)", "Etika Teknologi", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[5, "Koding dan Kecerdasan Artifisial (pilihan)", "Data dan Pola", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[5, "Koding dan Kecerdasan Artifisial (pilihan)", "Dekomposisi dan Abstraksi", ["Algoritma dan Langkah", "Koding", "Labirin", "Pola & Urutan"]],
+[5, "Kokurikuler (Profil Lulusan)", "Gaya Hidup Berkelanjutan", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[5, "Kokurikuler (Profil Lulusan)", "Peduli dan Berbagi", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[5, "Kokurikuler (Profil Lulusan)", "Kearifan Lokal", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[5, "Kokurikuler (Profil Lulusan)", "7 Kebiasaan Anak Indonesia Hebat", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[5, "Kokurikuler (Profil Lulusan)", "Bangga Berbahasa dan Berbudaya", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]],
+[5, "Kokurikuler (Profil Lulusan)", "Kewirausahaan Sederhana", ["Membaca dan Menjawab", "Proyek Mini", "Refleksi Diri", "Benar atau Salah"]]];
+const hay=p=>`kelas ${p[0]+1} sd ${p[1]=="~"?"tema umum":p[1]+" "+(SH[p[1]]||"")} ${p[2]} ${p[3].join(" ")}`.toLowerCase();
+function preList(q){const T=q.toLowerCase().split(/\s+/).filter(Boolean),el=$("#pre");let n=0,g=0,h="";
+[0,1,2,3,4,5].forEach(k=>{const o=PRE.map((p,i)=>[p,i]).filter(([p])=>p[0]==k&&T.every(t=>hay(p).includes(t)));if(o.length){n+=o.length;g++;h+=`<optgroup label="Kelas ${k+1} SD">`+o.map(([p,i])=>`<option value="${i}">${p[2]} · ${p[1]=="~"?"Tema umum":SH[p[1]]||p[1]} · ${p[3].length} halaman</option>`).join("")+"</optgroup>"}});
+el.innerHTML=(T.length?"":'<option value="">Pilih paket siap pakai...</option>')+(n?h:'<option value="" disabled>Tidak ada paket yang cocok</option>');
+if(T.length&&n)el.size=Math.min(8,n+g);else el.removeAttribute("size");
+$("#prn").textContent=T.length?(n?n+" paket ditemukan.":"Tidak ada paket yang cocok."):PRE.length+" paket tersedia."}
+function applyPre(v){if(v==="")return;const p=PRE[+v];$("#usia").selectedIndex=p[0];fillMp();fillGy();renderAkt();if(p[1]=="~"){$("#mp").value="";fillTp();$("#tm").value=p[2]}else{$("#mp").value=p[1];fillTp();$("#tp").value=p[2]}$$(".ak").forEach(c=>c.checked=p[3].some(n=>c.value.startsWith(n)));$("#akl").checked=false;$("#bd").value="y";$("#jml").value=p[3].length;$("#kunci").checked=true;$("#gy").value="b";$("#gv").value=GVD[p[0]];document.dispatchEvent(new Event("input"))}
+function pre(){preList("");
+$("#pre").onchange=()=>{const v=$("#pre").value;if(v==="")return;applyPre(v);$("#prs").value="";preList("");$("#pre").value=v};
+$("#prs").oninput=()=>preList($("#prs").value);
+$("#prs").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();const o=[...$("#pre").options].find(x=>x.value!==""&&!x.disabled);if(o){applyPre(o.value);$("#prs").value="";preList("");$("#pre").value=o.value}}else if(e.key=="Escape"){$("#prs").value="";preList("")}}}
+/* ===== Generator kode ===== */
+const rnd=n=>Math.floor(Math.random()*n);let GK="",GM="";
+const wrapSvg=(w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Nunito,Arial,sans-serif"><style>.kj{display:none}</style><rect width="${w}" height="${h}" fill="#fff"/>${b}</svg>`;
+function maze(n){const w=Array.from({length:n},()=>Array.from({length:n},()=>[1,1,1,1])),v=Array.from({length:n},()=>Array(n).fill(0)),par={},st=[[0,0]],D=[[0,-1,0,2],[1,0,1,3],[0,1,2,0],[-1,0,3,1]];v[0][0]=1;
+while(st.length){const[x,y]=st[st.length-1],o=D.filter(d=>{const a=x+d[0],b=y+d[1];return a>=0&&b>=0&&a<n&&b<n&&!v[b][a]});if(!o.length){st.pop();continue}const d=o[rnd(o.length)],a=x+d[0],b=y+d[1];w[y][x][d[2]]=0;w[b][a][d[3]]=0;v[b][a]=1;par[a+","+b]=[x,y];st.push([a,b])}
+const c=Math.min(40,Math.floor(560/n)),m=28,S=n*c+2*m;let p="";
+for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=m+x*c,Y=m+y*c,q=w[y][x];if(q[0]&&!(x==0&&y==0))p+=`M${X} ${Y}h${c}`;if(q[3])p+=`M${X} ${Y}v${c}`;if(y==n-1&&q[2]&&x<n-1)p+=`M${X} ${Y+c}h${c}`;if(x==n-1&&q[1])p+=`M${X+c} ${Y}v${c}`}
+let k=[n-1,n-1],pts=[];while(k){pts.push(`${m+k[0]*c+c/2},${m+k[1]*c+c/2}`);k=par[k[0]+","+k[1]]}
+return wrapSvg(S,S,`<path d="${p}" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none"/><text x="${m}" y="${m-8}" font-size="15" font-weight="700">MULAI</text><text x="${S-m}" y="${S-8}" font-size="15" font-weight="700" text-anchor="end">SELESAI</text><polyline class="kj" points="${pts.join(" ")}" stroke="#d93a3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`)}
+function ws(L){const W=L.map(x=>x[0]),n=Math.max(parseInt(AGE[$("#usia").selectedIndex].gr),...W.map(x=>x.length)),g=Array.from({length:n},()=>Array(n).fill("")),ok=[],bad=[],hl=[];
+W.forEach(a=>{let done=0;for(let t=0;t<300&&!done;t++){const d=rnd(2)?[1,0]:[0,1],x=rnd(n),y=rnd(n);if(x+d[0]*(a.length-1)>=n||y+d[1]*(a.length-1)>=n)continue;let f=1;for(let i=0;i<a.length;i++){const c=g[y+d[1]*i][x+d[0]*i];if(c&&c!=a[i])f=0}if(f){for(let i=0;i<a.length;i++)g[y+d[1]*i][x+d[0]*i]=a[i];ok.push(a);hl.push([x,y,d,a.length]);done=1}}if(!done)bad.push(a)});
+const A="ABCDEFGHIJKLMNOPRSTUW";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!g[y][x])g[y][x]=A[rnd(A.length)];
+GM=bad.length?"Tidak muat di kisi: "+bad.join(", "):"";const c=34,m=16,gh=n*c+2*m,cols=3,rows=Math.ceil(ok.length/cols),H=gh+rows*26+24;let b=`<rect x="${m}" y="${m}" width="${n*c}" height="${n*c}" fill="none" stroke="#000" stroke-width="3"/>`;
+hl.forEach(([x,y,d,l])=>b+=`<rect class="kj" x="${m+x*c+3}" y="${m+y*c+3}" width="${d[0]?l*c-6:c-6}" height="${d[1]?l*c-6:c-6}" rx="14" fill="#ffd23f" opacity=".8"/>`);
+for(let y=0;y<n;y++)for(let x=0;x<n;x++)b+=`<text x="${m+x*c+c/2}" y="${m+y*c+c/2+7}" font-size="21" font-weight="700" text-anchor="middle">${g[y][x]}</text>`;
+ok.forEach((a,i)=>b+=`<text x="${m+(i%cols)*(n*c/cols)}" y="${gh+20+Math.floor(i/cols)*26}" font-size="17" font-weight="700">☐ ${a}</text>`);return wrapSvg(n*c+2*m,H,b)}
+function cw(L){const G=new Map,k=(x,y)=>x+","+y,pl=[],bad=[];L=L.filter(x=>x[0].length>1).sort((a,b)=>b[0].length-a[0].length);
+const can=(w,x,y,h)=>{for(let i=0;i<w.length;i++){const X=x+(h?i:0),Y=y+(h?0:i),c=G.get(k(X,Y));if(c&&c!=w[i])return 0;if(!c&&(G.has(k(X+(h?0:1),Y+(h?1:0)))||G.has(k(X-(h?0:1),Y-(h?1:0)))))return 0}return!(G.has(k(x-(h?1:0),y-(h?0:1)))||G.has(k(x+(h?w.length:0),y+(h?0:w.length))))};
+const find=w=>{for(const p of pl)for(let i=0;i<p.w.length;i++)for(let j=0;j<w.length;j++)if(p.w[i]==w[j]){const h=!p.h,x=p.x+(p.h?i:0)-(h?j:0),y=p.y+(p.h?0:i)-(h?0:j);if(can(w,x,y,h))return[x,y,h]}};
+L.forEach(([w,c],i)=>{const r=i?find(w):[0,0,true];if(!r){bad.push(w);return}const[x,y,h]=r;for(let j=0;j<w.length;j++)G.set(k(x+(h?j:0),y+(h?0:j)),w[j]);pl.push({w,c,x,y,h})});
+GM=bad.length?"Tidak bisa disilangkan: "+bad.join(", ")+" (tambah kata yang berbagi huruf)":"";if(!pl.length)return"";
+const xs=[...G.keys()].map(s=>s.split(",").map(Number)),x0=Math.min(...xs.map(a=>a[0])),y0=Math.min(...xs.map(a=>a[1])),x1=Math.max(...xs.map(a=>a[0])),y1=Math.max(...xs.map(a=>a[1])),c=36,m=14;
+const od=[...pl].sort((a,b)=>a.y-b.y||a.x-b.x),num={};let N=0;od.forEach(p=>{const q=k(p.x,p.y);if(!num[q])num[q]=++N;p.n=num[q]});
+let b="";for(const[q,ch]of G){const[x,y]=q.split(",").map(Number),X=m+(x-x0)*c,Y=m+(y-y0)*c;b+=`<rect x="${X}" y="${Y}" width="${c}" height="${c}" fill="#fff" stroke="#000" stroke-width="2.5"/>`;if(num[q])b+=`<text x="${X+3}" y="${Y+12}" font-size="11" font-weight="700">${num[q]}</text>`;b+=`<text class="kj" x="${X+c/2}" y="${Y+c/2+8}" font-size="22" font-weight="700" text-anchor="middle" fill="#d93a3a">${ch}</text>`}
+const gh=(y1-y0+1)*c+2*m,W=Math.max((x1-x0+1)*c+2*m,380);let Y=gh+8;
+for(const[t,h]of[["Mendatar",true],["Menurun",false]]){const a=od.filter(p=>p.h==h);if(!a.length)continue;b+=`<text x="${m}" y="${Y+14}" font-size="16" font-weight="700">${t}</text>`;Y+=24;a.forEach(p=>{b+=`<text x="${m}" y="${Y+14}" font-size="15">${p.n}. ${(p.c||"(tanpa petunjuk)").replace(/&/g,"&amp;").replace(/</g,"&lt;")}</text>`;Y+=22});Y+=8}
+return wrapSvg(W,Y+8,b)}
+function gkShow(ak){const M={m:"Labirin",w:"Cari Kata",c:"Teka-Teki Silang"},K={4:"m",22:"w",23:"c",10:"c"},v=["m","w","c"].filter(t=>ak.some(i=>K[i]==t)),cur=$("#gk").value;
+$("#gkf").style.display=v.length?"":"none";if(!v.length)return;
+$("#gk").innerHTML=v.map(t=>`<option value="${t}">${M[t]}</option>`).join("");
+if(v.includes(cur))$("#gk").value=cur;
+$("#gk").parentElement.style.display=v.length>1?"":"none";
+$("#gkf legend").textContent="Generator "+(v.length==1?M[v[0]]:"Kode")+" (hasil pasti benar)";
+if($("#gk").value!=cur){gkMode();GK="";$("#gko").innerHTML="";$("#gkh").textContent=""}}
+const DF={w:"KUCING\nKELINCI\nBURUNG\nIKAN\nSAPI",c:"KUCING = Hewan yang suka mengeong\nIKAN = Hidup di dalam air\nBURUNG = Hewan yang bisa terbang\nKAMBING = Hewan berjanggut"};let lastDf="";
+function gkMode(){const m=$("#gk").value;$("#gkm").style.display=m=="m"?"":"none";$("#gkwl").style.display=m=="m"?"none":"";if(m!="m"&&(!$("#gkw").value||$("#gkw").value==lastDf))$("#gkw").value=lastDf=DF[m]}
+const kj=s=>$("#gkk").checked?s.replace(".kj{display:none}",".kj{display:inline}"):s;
+$("#gk").onchange=gkMode;$("#gkk").onchange=()=>$("#gko").classList.toggle("k",$("#gkk").checked);
+$("#gkb").onclick=()=>{const m=$("#gk").value;GM="";if(m=="m")GK=maze(+$("#gks").value);else{const L=$("#gkw").value.split("\n").map(x=>x.trim()).filter(Boolean).map(x=>{const[w,c]=x.split("=");return[w.replace(/[^A-Za-z]/g,"").toUpperCase(),(c||"").trim()]}).filter(x=>x[0]);GK=L.length?(m=="w"?ws(L):cw(L)):"";if(!GK)GM="Isi daftar kata dulu."}$("#gko").innerHTML=GK;$("#gko").classList.toggle("k",$("#gkk").checked);$("#gkh").textContent=GM};
+$("#gkd").onclick=()=>{if(!GK)return;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([kj(GK)],{type:"image/svg+xml"}));a.download="lkpd-"+$("#gk").value+".svg";a.click()};
+$("#gkp").onclick=()=>{if(!GK)return;const w=window.open("","_blank");if(!w){$("#st").textContent="Pop-up diblokir browser";return}w.document.write("<title>Cetak</title><body style='margin:0'>"+kj(GK));w.document.close();w.print()};
+
+let PG=[];const RT={},VAR=["VARIASI 1: ulangi lembar ini dengan komposisi berbeda: ganti semua gambar dan objek, tata letak lebih sederhana, elemen lebih besar dan jarak antar elemen lebih lega.","VARIASI 2: perbaiki kesalahan umum: pastikan jumlah objek, nomor, dan huruf tepat sesuai instruksi; tidak ada tulisan selain daftar teks; semua kotak jawaban kosong dan cukup besar.","VARIASI 3: gunakan sudut pandang dan objek berbeda, kurangi jumlah elemen sekitar 30%, latar putih bersih, satu gaya garis saja."];
+function build(){
+const po=val("gy")=="p",bl=po?[]:$$(".bl:checked").map(x=>x.value.split(" (")[0]);
+const I=$("#usia").selectedIndex,a=AGE[I],A=I?3:2,gv=GV.find(g=>g[0]==$("#gv").value)||GV[0],mpv=$("#mp").value,ENG=mpv=="Bahasa Inggris",MP=mpv?(mpv.startsWith("Kokurikuler")?` Kegiatan kokurikuler (Kurikulum Merdeka, Fase ${"ABC"[a.f]}) berbasis pembelajaran bermakna yang menguatkan dimensi Profil Lulusan; isi sesuai usia kelas ini.`:` Mata pelajaran: ${mpv} (Kurikulum Merdeka, Fase ${"ABC"[a.f]}); isi akademik harus sesuai capaian pembelajaran kelas ini.`):"";
+const T=own()=="__own"?($("#tema").value.trim()||"[isi tema]"):(own()||"[pilih tema]");
+if(document.activeElement.id=="akx"&&$("#akx").value.trim())$("#akl").checked=true;
+const ak=$$(".ak:checked").map(x=>AK.indexOf(x.value));if($("#akl").checked)ak.push(32);
+const br=val("br")=="y"?($("#brt").value.trim()||"[isi teks branding]"):"";
+const bd=val("bd")=="y",jml=Math.max(1,+$("#jml").value||1),brn=br,kunci=bd&&$("#kunci").checked;
+const iv=$("#idn").value;
+const idTx=iv=="Tanpa kolom"?[]:["Nama : ........"].concat(iv.includes("Kelas")?["Kelas : ........"]:[],iv.includes("Tanggal")?["Tanggal : ........"]:[]);
+const idt=idTx.length?`Kolom identitas di kiri atas: kotak bulat berbingkai biru dengan avatar kartun kecil, berisi teks ${idTx.map(s=>`"${s}"`).join(" dan ")}.`:"Tanpa kolom identitas.";
+const gaya=po?"Hitam-putih line art, garis tebal, tanpa warna isi, latar putih bersih, hemat tinta.":"Border warna-warni di tepi halaman, ilustrasi full color cerah, hiasan awan, rumput hijau, dan bunga putih di pinggir; area aktivitas tetap putih bersih agar mudah ditulis.";
+const P={A4:["A4",21,29.7],F4:["F4",21.5,33],Letter:["Letter",21.6,27.9],Square:["Square",21,21]},pk=P[$("#kz").value]||P.A4,sq=pk[0]=="Square",ls=$("#or").value=="l"&&!sq,[pw,ph]=ls?[pk[2],pk[1]]:[pk[1],pk[2]],f1=n=>n.toFixed(1).replace(".",","),PZ=`${pk[0]} ${sq?"persegi":ls?"landscape (horizontal)":"portrait (vertikal)"} (${f1(pw)} × ${f1(ph)} cm, rasio lebar:tinggi ${(pw/ph).toFixed(2)}:1)`;
+{const sc=84/Math.max(pw,ph),b=$("#pvb");b.style.width=pw*sc+"px";b.style.height=ph*sc+"px";$("#pvt").textContent=sq?"Square · Persegi":`${pk[0]} · ${ls?"Lanskap (horizontal)":"Potret (vertikal)"}`;$("#pvd").textContent=`${f1(pw)} × ${f1(ph)} cm · rasio ${(pw/ph).toFixed(2)}:1`}
+const foot=br?`Footer: ${po?"tulisan kecil":"papan kayu kecil"} di bagian bawah halaman bertuliskan "${br}".`:"";
+const wrap=(body,tx)=>`Buat SATU gambar LKPD (Lembar Kerja Peserta Didik) untuk siswa SD, halaman kertas ${PZ}, siap cetak, margin aman 1 cm. Sesuaikan tata letak dengan bentuk dan orientasi halaman.
+Tema: ${T}. Kelas/usia: ${a.l}; kemampuan: ${a.d}.${MP}
+Gaya ilustrasi: ${gv[1]}. ${gaya}
+${idt}
+${body}
+${foot}
+Teks yang boleh muncul di gambar (${ENG?"kosakata Bahasa Inggris, instruksi Bahasa Indonesia baku":"Bahasa Indonesia baku"}, ejaan persis seperti tertulis, huruf besar dan mudah dibaca, ${FR?"teks soal dan bacaan boleh ditulis sesuai instruksi halaman dengan fakta akurat, tanpa tulisan lain di luar itu":"jangan menambah tulisan lain"}): ${tx.map(s=>`"${s}"`).join(" ; ")}`.replace(/\n\n/g,"\n");
+const pages=[];
+const add=(title,body,tx)=>pages.push({title,text:wrap(body,[...tx,...idTx,...(br?[br]:[])])+(RT[title]?"\n"+VAR[(RT[title]-1)%VAR.length]:"")});
+const lt=T.replace(/[^A-Za-z]/g,"").toUpperCase()||"A";
+const list=ak.length?(bd?Array.from({length:jml},(_,i)=>[ak[i%ak.length],Math.floor(i/ak.length)]):ak.map(i=>[i,0])):[];
+if(bd){const ben=["Mengenal "+T,"Melatih Berpikir","Menambah Pengetahuan","Menumbuhkan Kreativitas"],tt="LKPD "+T,bj="Untuk "+a.u;
+add("Sampul",`HALAMAN SAMPUL: judul "${tt}" di papan kayu dengan pita; lencana usia "${bj}"; ilustrasi tokoh atau tema ${T} besar di tengah; kolom nama; 4 ikon manfaat berjajar di bawah dengan label ${ben.map(s=>`"${s}"`).join(", ")}; ${brn?`logo brand di kanan atas bertuliskan "${brn}"`:"tanpa logo brand"}.`,[tt,bj,...ben,...(brn?[brn]:[])])}
+list.forEach(([i,v])=>{const c={T,A,a,I,po,bl,v,L:lt[v%lt.length]},r=ACT[i](c);FR=r.fr?1:0;
+add(AK[i].split(" (")[0]+(v?` (variasi ${v+1})`:""),`HALAMAN: ${r.t}. Tata letak: ${r.d}${v?" Gunakan gambar, susunan, dan huruf atau angka yang berbeda dari halaman sebelumnya.":""}`,[r.t,...r.x])});
+FR=0;if(kunci&&list.length)add("Kunci Jawaban",`HALAMAN KUNCI JAWABAN untuk guru dan orang tua: judul "Kunci Jawaban", subjudul "Untuk Guru dan Orang Tua"; kisi miniatur ${list.length} halaman isi bernomor, jawaban ditandai ${po?"garis tebal":"warna merah"}: ${list.map(([i],n)=>`Halaman ${n+1} (${AK[i].split(" (")[0]})`).join("; ")}. Halaman tanpa jawaban pasti (mewarnai, kreativitas) cukup diberi tulisan "bebas".`,["Kunci Jawaban","Untuk Guru dan Orang Tua",...list.map((_,n)=>"Halaman "+(n+1)),"bebas"]);
+PG=pages;
+$("#cnt").textContent=pages.length?`${pages.length} prompt: 1 prompt = 1 halaman. Salin satu per satu.`:"Pilih minimal satu jenis aktivitas.";
+gkShow(ak);{const h=ak.filter(i=>[4,10,22,23].includes(i)).map(i=>AK[i].split(" (")[0]),m=ak.some(i=>[1,13,14,19].includes(i));$("#gkn").textContent=(h.length?"⚠️ "+h.join(", ")+": sulit dibuat benar oleh AI gambar. Pakai Generator Kode di bawah. ":"")+(m?"Periksa jumlah dan nomor hasil AI sebelum dicetak.":"")}
+$("#cards").innerHTML=pages.map((p,i)=>`<div class="pg"><h3>Halaman ${i+1}: ${esc(p.title)}</h3><textarea readonly rows="8" aria-label="Prompt halaman ${i+1}">${esc(p.text)}</textarea><button data-i="${i}">Salin halaman ${i+1}</button><button class="alt" data-r="${i}">Prompt ini gagal, coba lagi</button></div>`).join("")}
+let CN=0;try{CN=+localStorage.getItem("wg_cnt")||0}catch(e){}
+const shw=()=>{$("#cn").textContent=CN.toLocaleString("id-ID")},bump=n=>{CN+=n;try{localStorage.setItem("wg_cnt",CN)}catch(e){}shw()};
+const cpy=async(t,n)=>{let ok=false;
+try{const a=document.createElement("textarea");a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px";document.body.appendChild(a);a.focus({preventScroll:true});a.select();a.setSelectionRange(0,t.length);ok=document.execCommand("copy");a.remove()}catch(e){}
+if(!ok&&navigator.clipboard){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
+if(ok)bump(n);$("#st").textContent=ok?"Tersalin!":"Gagal menyalin. Teks sudah dipilih, tekan salin manual (tahan lalu Salin / Ctrl+C).";setTimeout(()=>$("#st").textContent="",ok?2500:6000);return ok};
+const allTxt=()=>PG.map((p,i)=>`===== HALAMAN ${i+1}: ${p.title} =====\n${p.text}`).join("\n\n");
+$("#cards").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)cpy(PG[+b.dataset.i].text,1).then(ok=>{if(!ok){const x=b.closest(".pg").querySelector("textarea");if(x){x.focus();x.select()}}});const r=e.target.closest("button[data-r]");if(r){const t=PG[+r.dataset.r].title;RT[t]=(RT[t]||0)+1;build();$("#st").textContent="Variasi baru untuk halaman "+(+r.dataset.r+1)}};
+$("#cp").onclick=()=>cpy(allTxt(),PG.length);
+$("#dl").onclick=()=>{const a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(allTxt());a.download="prompt-lkpd.txt";a.click();bump(PG.length)};
+document.addEventListener("input",e=>{if(e.target.id=="usia"){fillMp();fillGy();renderAkt()}if(e.target.id=="mp")fillTp();$("#tb").classList.toggle("on",own()=="__own");$("#blk").classList.toggle("on",val("gy")=="b");$("#brb").classList.toggle("on",val("br")=="y");$("#bdb").classList.toggle("on",val("bd")=="y");build()});
+$("#usia").innerHTML=AGE.map((a,i)=>`<option${i==2?" selected":""}>${a.l}</option>`).join("");fillMp();fillGy();renderAkt();pre();gkMode();build();shw();
+</script>
+<div id="yt"><button id="yts" aria-label="Buka video tutorial" title="Video tutorial"><svg viewBox="0 0 30 22"><rect width="30" height="22" rx="6" fill="#ff2d2d"/><path d="M12 6.5v9l8-4.5z" fill="#fff"/></svg></button>
+<div id="ytw" role="dialog" aria-label="Video tutorial"><div class="ytb"><b>Video Tutorial</b><button class="alt" id="ytn" aria-label="Perkecil" title="Perkecil"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="alt" id="ytm" aria-label="Perbesar" title="Perbesar"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button><button class="alt" id="ytx" aria-label="Tutup" title="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ytv" id="ytv"></div></div></div>
+<script>
+(()=>{const y=document.getElementById("yt"),V=document.getElementById("ytv");
+document.getElementById("yts").onclick=()=>{y.classList.add("open");y.classList.remove("min");if(!V.firstChild){if(!/^https?:$/.test(location.protocol)){const m=document.createElement("p");m.className="ytm";m.textContent="Video tutorial hanya dapat diputar saat halaman dibuka lewat alamat web (misalnya GitHub Pages), bukan dari pratinjau atau file lokal.";V.appendChild(m)}else{const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/KZ8uK8YmZDI?autoplay=1&rel=0&playsinline=1";f.title="Video tutorial Generator Prompt LKPD";f.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";V.appendChild(f)}}};
+document.getElementById("ytx").onclick=()=>{y.classList.remove("open","min","max");V.innerHTML=""};
+document.getElementById("ytn").onclick=()=>y.classList.toggle("min");
+document.getElementById("ytm").onclick=()=>{y.classList.remove("min");y.classList.toggle("max")};
+})();
+</script>
+</body>
+</html>
