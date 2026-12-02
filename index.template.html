@@ -74,6 +74,16 @@ button.alt{background:var(--bg);border-color:var(--line);color:var(--ink)}
 .ytb button{width:30px;height:30px;padding:0;border-radius:8px;display:grid;place-items:center}.ytb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .ytv{aspect-ratio:16/9;background:var(--card)}.ytm{margin:0;height:100%;display:grid;place-items:center;text-align:center;padding:0 22px;color:#b4c0d8;font:400 14.5px/1.55 Nunito,system-ui,sans-serif}.ytv iframe{width:100%;height:100%;border:0;display:block}#yt.min .ytv{display:none}
 @media print{#yt{display:none}}
+.ai{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff;background:rgba(176,42,68,.2);border:1px solid #b02a44;border-radius:10px;padding:8px 12px;margin:0 0 6px;width:fit-content}
+.ar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px}.ar>label{flex:1;min-width:0}
+.stp{display:inline-flex;align-items:center;gap:4px;flex:none}.stp[hidden]{display:none}.stp button{width:28px;height:28px;padding:0;border-radius:8px;font-size:16px;line-height:1}
+.stp input{width:50px;padding:4px 2px;text-align:center;border-radius:8px;margin:0;-moz-appearance:textfield}.stp input::-webkit-inner-spin-button,.stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.pgw{display:flex;margin-top:4px}.pgs{width:150px}.stp .pgs input{flex:1;min-width:0;width:auto;text-align:left;padding-left:12px;font-weight:600}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-right:8px;vertical-align:-3px}#mup{display:inline-flex;align-items:center;padding:11px 20px}
+.ckm{display:flex;align-items:flex-start;gap:8px;margin:12px 0 4px}.ckm input{margin-top:3px}#mt{background:#070c16;min-height:140px;font-family:inherit;font-size:15px}
+.stp .spn{display:inline-flex;border:2px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}.stp .spn:focus-within{border-color:var(--blue)}
+.stp .spn input{width:42px;height:32px;border:0;border-radius:0;background:transparent;padding:0 2px;margin:0;text-align:center;font-weight:700}.stp .spn input:focus{outline:0;box-shadow:none}
+.stp .sb{display:flex;flex-direction:column;border-left:2px solid var(--line)}
+.stp .sb button{width:24px;height:16px;padding:0;border:0;border-radius:0;background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:0;line-height:0}.stp .sb button+button{border-top:1px solid var(--line)}.stp .sb button:hover{background:var(--btn);color:#fff;filter:none}.stp .sb svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -91,7 +101,18 @@ button.alt{background:var(--bg);border-color:var(--line);color:var(--ink)}
 <label class="f">Kelas &amp; Usia<select id="usia"></select></label>
 </fieldset>
 
+<fieldset><legend>Materi Sumber (opsional)</legend>
+<p class="hint">Tempel materi dari buku, modul ajar, atau dokumen, atau unggah file. Prompt akan meminta AI memakai materi ini sebagai dasar isi LKPD.</p>
+<div class="bar"><button type="button" id="mup"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Unggah file (DOCX, PDF, TXT)</button><button type="button" class="alt" id="mx">Hapus materi</button></div>
+<input type="file" id="mf" accept=".pdf,.docx,.txt,.md" style="display:none" aria-label="Unggah materi">
+<p class="hint" id="mfs"></p>
+<textarea id="mt" rows="6" placeholder="Tempel teks materi di sini, mis. ringkasan bab, definisi, rumus, atau bacaan..." aria-label="Teks materi"></textarea>
+<label class="ckm"><input type="checkbox" id="mlk"> Saya akan melampirkan file materi langsung ke AI (isi tidak perlu disisipkan di prompt)</label>
+<p class="hint">Teks dibaca langsung di browser dan tidak dikirim ke mana pun oleh situs ini. Agar prompt tidak terlalu panjang, hanya sekitar 3.000 karakter pertama yang disisipkan; ringkas dulu materi yang panjang. File .doc lama: simpan dulu sebagai .docx.</p>
+</fieldset>
+
 <fieldset><legend>Jenis Aktivitas</legend>
+<label class="ai"><input type="checkbox" id="aiA"> ✨ Rekomendasi AI</label><p class="hint" id="aih">Centang agar jenis aktivitas dan jumlahnya dipilihkan otomatis sesuai kelas, mata pelajaran/tema, dan materi.</p>
 <div class="grid" id="akt"></div>
 <p class="hint" id="gkn"></p>
 <div class="oth"><label><input type="checkbox" id="akl"> Lainnya:</label><input type="text" id="akx" placeholder="Ketik jenis aktivitas lain..." aria-label="Aktivitas lainnya"></div>
@@ -107,33 +128,34 @@ button.alt{background:var(--bg);border-color:var(--line);color:var(--ink)}
 </fieldset>
 
 <fieldset><legend>Pengaturan Halaman</legend>
+<label class="ai"><input type="checkbox" id="aiP"> ✨ Rekomendasi AI</label><p class="hint" id="aiph">Centang agar pengaturan halaman dipilihkan otomatis sesuai kelas, tema, dan aktivitas yang dipilih.</p>
 <h3 class="sh">Gaya Visual</h3>
 <select id="gv" aria-label="Gaya visual"></select><p class="hint">Pilihan menyesuaikan kelas. Kelas rendah: ceria dan lembut; kelas tinggi: lebih realistis dan informatif.</p>
 <h3 class="sh">Gaya Halaman</h3>
-<select id="gy" aria-label="Gaya halaman"><option value="p">Polos: hitam-putih, garis tebal, hemat tinta</option><option value="b" selected>Berhias: border warna-warni, ilustrasi full color</option></select>
+<select id="gy" aria-label="Gaya halaman"><option value="">Pilih gaya halaman...</option><option value="p">Polos: hitam-putih, garis tebal, hemat tinta</option><option value="b">Berhias: border warna-warni, ilustrasi full color</option></select>
 <div class="sel on" id="blk">
 <p class="hint">Blok yang dipakai (lengkap di halaman Profil Tokoh; Contoh Warna juga di halaman Mewarnai):</p>
-<label><input type="checkbox" class="bl" value="Contoh Warna (gambar contoh + palet 5-7 titik warna)" checked> Contoh Warna</label>
-<label><input type="checkbox" class="bl" value="Fakta Unik (4-5 kotak info beraksen warna)" checked> Fakta Unik</label>
-<label><input type="checkbox" class="bl" value="Hal-Hal Penting (3-6 kartu bergambar + 1 kalimat pendek)" checked> Hal-Hal Penting</label>
-<label><input type="checkbox" class="bl" value="Cerita Singkat (4-5 kalimat sesuai usia + ilustrasi)" checked> Cerita Singkat</label>
+<label><input type="checkbox" class="bl" value="Contoh Warna (gambar contoh + palet 5-7 titik warna)"> Contoh Warna</label>
+<label><input type="checkbox" class="bl" value="Fakta Unik (4-5 kotak info beraksen warna)"> Fakta Unik</label>
+<label><input type="checkbox" class="bl" value="Hal-Hal Penting (3-6 kartu bergambar + 1 kalimat pendek)"> Hal-Hal Penting</label>
+<label><input type="checkbox" class="bl" value="Cerita Singkat (4-5 kalimat sesuai usia + ilustrasi)"> Cerita Singkat</label>
 </div>
 <h3 class="sh">Kolom Identitas</h3>
-<select id="idn" aria-label="Kolom identitas"><option value="Tanpa kolom">Tanpa kolom</option><option value="Nama">Nama</option><option value="Nama &amp; Kelas">Nama &amp; Kelas</option><option value="Nama, Kelas &amp; Tanggal" selected>Nama, Kelas &amp; Tanggal</option></select>
+<select id="idn" aria-label="Kolom identitas"><option value="">Pilih kolom identitas...</option><option value="Tanpa kolom">Tanpa kolom</option><option value="Nama">Nama</option><option value="Nama &amp; Kelas">Nama &amp; Kelas</option><option value="Nama, Kelas &amp; Tanggal">Nama, Kelas &amp; Tanggal</option></select>
 <h3 class="sh">Branding</h3>
-<select id="br" aria-label="Branding"><option value="n" selected>Tidak</option><option value="y">Ya</option></select>
+<select id="br" aria-label="Branding"><option value="">Pilih...</option><option value="n">Tidak</option><option value="y">Ya</option></select>
 <div class="sel" id="brb"><input type="text" id="brt" placeholder="Teks branding, mis. “Kelas Ceria – Bu Sari”"></div>
-<h3 class="sh">Bundling</h3>
-<select id="bd" aria-label="Bundling"><option value="n" selected>Tidak: jumlah halaman = jumlah aktivitas</option><option value="y">Ya: paket sampul + halaman isi</option></select>
-<div class="sel" id="bdb">
-<label class="f">Jumlah halaman isi<input type="number" id="jml" min="1" max="30" value="5"></label>
+<h3 class="sh">Jumlah Halaman Isi</h3>
+<div class="stp pgw"><span class="spn pgs"><input type="number" id="pg" min="1" max="60" placeholder="Otomatis" aria-label="Jumlah halaman isi"><span class="sb"><button type="button" data-d="1" aria-label="Tambah halaman"><svg viewBox="0 0 10 10"><path d="M2 6.5L5 3.5L8 6.5"/></svg></button><button type="button" data-d="-1" aria-label="Kurangi halaman"><svg viewBox="0 0 10 10"><path d="M2 3.5L5 6.5L8 3.5"/></svg></button></span></span></div>
+<p class="hint">Terisi otomatis oleh Rekomendasi AI sesuai jenis aktivitas, jumlah, dan kelas; boleh diubah. Kosongkan untuk otomatis (satu halaman per aktivitas). Semua aktivitas dibagi rata ke jumlah halaman yang ditentukan. Contoh: 3 jenis aktivitas dengan 1 halaman = semuanya dalam 1 halaman; 1 jenis aktivitas berjumlah 30 dengan 3 halaman = 3 halaman berisi 10 butir.</p>
+<p class="hint" id="pgh"></p>
+<label><input type="checkbox" id="sp"> Sertakan halaman sampul</label>
 <label><input type="checkbox" id="kunci"> Sertakan kunci jawaban untuk guru/orang tua</label>
-</div>
 </fieldset>
 
 <fieldset><legend>Pengaturan Cetak</legend>
-<label class="f">Posisi halaman<select id="or"><option value="p">Potret (Vertikal)</option><option value="l">Lanskap (Horizontal)</option></select></label>
-<label class="f">Ukuran kertas<select id="kz"><option value="A4">A4 (21,0 × 29,7 cm)</option><option value="F4">F4 (21,5 × 33,0 cm)</option><option value="Letter">Letter (21,6 × 27,9 cm)</option><option value="Square">Square (21,0 × 21,0 cm)</option></select></label>
+<label class="f">Posisi halaman<select id="or"><option value="">Pilih posisi (bawaan: Potret)</option><option value="p">Potret (Vertikal)</option><option value="l">Lanskap (Horizontal)</option></select></label>
+<label class="f">Ukuran kertas<select id="kz"><option value="">Pilih ukuran (bawaan: A4)</option><option value="A4">A4 (21,0 × 29,7 cm)</option><option value="F4">F4 (21,5 × 33,0 cm)</option><option value="Letter">Letter (21,6 × 27,9 cm)</option><option value="Square">Square (21,0 × 21,0 cm)</option></select></label>
 <div class="pv"><div id="pvb"></div><div><b id="pvt"></b><br><span id="pvd"></span></div></div>
 <p class="hint">Ukuran ini dipakai di setiap prompt halaman. Ukuran cetak presisi tetap dikunci saat layout final di software desain.</p>
 </fieldset>
@@ -211,12 +233,12 @@ const DM=[["Pendidikan Agama dan Budi Pekerti", "Rukun Islam|Huruf Hijaiyah|Doa 
 const GV=[["Kartun chibi ceria","kartun chibi ceria, garis tepi tegas, mata besar, ramah anak",0,5],["Flat vector modern","flat vector modern, bentuk geometris sederhana, warna solid cerah tanpa gradasi",0,5],["Watercolor lembut","ilustrasi cat air (watercolor) lembut dengan tekstur kertas, warna pastel hangat, garis tipis",0,5],["Krayon dan pensil warna","ilustrasi gaya krayon dan pensil warna buatan tangan, tekstur hangat, ramah anak",0,3],["Kartun buku pelajaran","kartun semi-realistis gaya buku pelajaran SD, proporsi wajar, garis rapi, warna natural cerah",2,5],["Komik edukasi","gaya komik edukasi dengan outline tegas, ekspresi dinamis, balon kata sederhana",2,5],["Infografis modern","infografis edukatif modern, ikon flat, diagram rapi, palet 4-5 warna, hierarki informasi jelas",3,5],["Semi-realistis ala ensiklopedia","ilustrasi semi-realistis ala ensiklopedia anak dengan detail akurat dan label rapi",3,5],["Line art teknis hitam-putih","line art hitam-putih bersih seperti diagram buku teks, garis konsisten",3,5]];
 const own=()=>$("#mp").value?$("#tp").value:$("#tm").value;
 const keep=(sel,html)=>{const v=sel.value;sel.innerHTML=html;if([...sel.options].some(o=>o.value==v))sel.value=v};
-function fillMp(){const f=AGE[$("#usia").selectedIndex].f;keep($("#mp"),'<option value="">Tema umum (tanpa mata pelajaran)</option>'+DM.filter(r=>r[1+f]).map(r=>`<option>${r[0]}</option>`).join(""));fillTp()}
-function fillTp(){const f=AGE[$("#usia").selectedIndex].f,r=DM.find(r=>r[0]==$("#mp").value);$("#tpl").style.display=r?"":"none";$("#tml").style.display=r?"none":"";if(r)keep($("#tp"),r[1+f].split("|").map(t=>`<option>${t}</option>`).join("")+'<option value="__own">✏️ Topik sendiri (ketik sendiri)</option>')}
-function fillGy(){const i=$("#usia").selectedIndex;keep($("#gv"),GV.filter(g=>i>=g[2]&&i<=g[3]).map(g=>`<option>${g[0]}</option>`).join(""))}
+function fillMp(){const K=KI(),f=K<0?0:AGE[K].f;keep($("#mp"),'<option value="">Tema umum (tanpa mata pelajaran)</option>'+DM.filter(r=>K<0||r[1+f]).map(r=>`<option>${r[0]}</option>`).join(""));fillTp()}
+function fillTp(){const K=KI(),f=K<0?0:AGE[K].f,r=DM.find(r=>r[0]==$("#mp").value);$("#tpl").style.display=r?"":"none";$("#tml").style.display=r?"none":"";if(r)keep($("#tp"),K<0?'<option value="">Pilih kelas dahulu...</option>':'<option value="">Pilih topik...</option>'+r[1+f].split("|").map(t=>`<option>${t}</option>`).join("")+'<option value="__own">✏️ Topik sendiri (ketik sendiri)</option>')}
+function fillGy(){const i=KI();keep($("#gv"),'<option value="">Pilih gaya visual...</option>'+GV.filter(g=>i<0||(i>=g[2]&&i<=g[3])).map(g=>`<option>${g[0]}</option>`).join(""))}
 
 /* ===== Aktivitas SD ===== */
-let FR=0,AKF=1;
+let FR=0;const KI=()=>$("#usia").selectedIndex-1;
 AK.push("Pilihan Ganda (soal pilihan A-D)","Isian Singkat (lengkapi jawaban)","Membaca dan Menjawab (teks bacaan pendek)","Soal Cerita Matematika","Perkalian dan Pembagian","Pecahan Bergambar","Mengukur dan Satuan","Bangun Datar dan Ruang","Membaca Diagram dan Data","Melabeli Gambar (tarik garis ke nama bagian)","Percobaan Sains","Diagram Alur dan Siklus","Menulis Kalimat dan Paragraf","Refleksi Diri dan Karakter","Proyek Mini Kelompok","Algoritma dan Langkah (koding)","Kosakata Inggris (cocokkan kata)");
 const q=c=>3+(c.I>>1);
 Object.assign(ACT,{
@@ -239,7 +261,58 @@ Object.assign(ACT,{
 49:c=>({t:"Kosakata Inggris",x:["Match the words with the pictures."],fr:1,d:`${c.a.p} gambar bertema ${c.T} di kiri dan ${c.a.p} kata bahasa Inggris di kanan (urutan diacak), titik penghubung; kata sederhana sesuai kelas.`})});
 const AR={0:[0,0],1:[0,1],2:[0,1],3:[0,3],5:[1,5],6:[0,2],7:[0,0],8:[0,0],9:[0,2],10:[0,3],13:[0,2],14:[0,3],15:[0,0],17:[-1,-1],18:[-1,-1],19:[0,2],20:[0,2],23:[1,5],24:[0,1],25:[0,0],29:[0,3],30:[0,1],33:[1,5],34:[1,5],36:[1,5],37:[1,5],38:[2,5],39:[1,5],40:[1,5],41:[1,5],42:[1,5],43:[2,5],44:[1,5],45:[1,5]};
 const GA=[["Literasi dan Bahasa",[0,8,35,45,20,21,22,23,49]],["Numerasi",[1,7,19,36,37,38,39,40,41,29,2,18]],["IPAS dan Pengetahuan",[5,42,43,44,28,31]],["Soal dan Latihan",[33,34,27,9]],["Logika dan Koding",[10,16,14,4,12,48,24]],["Kreativitas dan Motorik",[3,11,6,13,15,17,25,26,30]],["Karakter dan Proyek",[46,47]]];
-function renderAkt(){const i=$("#usia").selectedIndex,on=new Set(AKF?[AK[3]]:$$(".ak:checked").map(x=>x.value));AKF=0;$("#akt").innerHTML=GA.map(([g,ids])=>{const v=ids.filter(j=>{const r=AR[j]||[0,5];return i>=r[0]&&i<=r[1]});return v.length?`<div class="ag">${g}</div>`+v.map(j=>`<label><input type="checkbox" class="ak" value="${AK[j]}"${on.has(AK[j])?" checked":""}> ${AK[j].split(" (")[0]}</label>`).join(""):""}).join("")}
+function renderAkt(){const i=KI(),st={};$$(".ak:checked").forEach(x=>st[x.value]=+x.closest(".ar").querySelector(".nm").value||1);
+$("#akt").innerHTML=GA.map(([g,ids])=>{const v=ids.filter(j=>{const r=AR[j]||[0,5];return i<0||(i>=r[0]&&i<=r[1])});return v.length?`<div class="ag">${g}</div>`+v.map(j=>{const n=AK[j].split(" (")[0];return`<div class="ar"><label><input type="checkbox" class="ak" value="${AK[j]}"${st[AK[j]]?" checked":""}> ${n}</label><span class="stp"${st[AK[j]]?"":" hidden"}><span class="spn"><input type="number" class="nm" min="1" max="50" value="${st[AK[j]]||1}" aria-label="Jumlah ${n}"><span class="sb"><button type="button" data-d="1" aria-label="Tambah jumlah"><svg viewBox="0 0 10 10"><path d="M2 6.5L5 3.5L8 6.5"/></svg></button><button type="button" data-d="-1" aria-label="Kurangi jumlah"><svg viewBox="0 0 10 10"><path d="M2 3.5L5 6.5L8 3.5"/></svg></button></span></span></span></div>`}).join(""):""}).join("")}
+/* ===== Rekomendasi AI, jumlah aktivitas, materi, kunci jawaban ===== */
+const LIGHT=[1,16,19,27,33,34,36,37],HEAVY=[3,4,12,22,23,31,35,42,43,44,45,47],FREEI=[3,11,25,26,30,32,45,46,47];
+const inR=(j,K)=>{const r=AR[j]||[0,5];return K<0||(K>=r[0]&&K<=r[1])};
+const selAkt=()=>$$(".ak:checked").map(x=>[AK.indexOf(x.value),Math.max(1,Math.min(50,+x.closest(".ar").querySelector(".nm").value||1))]);
+const syncStp=()=>$$(".ar").forEach(r=>r.querySelector(".stp").hidden=!r.querySelector(".ak").checked);
+function setAkt(l){const m=new Map(l);$$(".ak").forEach(x=>{const j=AK.indexOf(x.value),on=m.has(j);x.checked=on;x.closest(".ar").querySelector(".nm").value=on?m.get(j):1});$("#akl").checked=false;syncStp()}
+function recAkt(){const K=KI(),mpv=$("#mp").value,tp=own(),M=($("#mt").value||"").trim();let ids;
+if(M.length>200||$("#mlk").checked){const tl=M.toLowerCase();ids=[35,33,34,27];if(K>=1&&/\d+\s*[+\-×x:]\s*\d+|\b(penjumlahan|pengurangan|perkalian|pembagian)\b/.test(tl))ids.push(36);if(/siklus|proses|tahap/.test(tl))ids.push(44);if(/bagian|organ|alat/.test(tl))ids.push(42)}
+else{const h=PRE.find(p=>p[0]==K&&p[1]==(mpv||"~")&&p[2]==tp)||(mpv&&PRE.find(p=>p[0]==K&&p[1]==mpv));ids=h?h[3].map(n=>AK.findIndex(a=>a.startsWith(n))):K>=2?[35,33,34,27]:K==1?[3,20,35,27]:[3,0,20,27]}
+return[...new Set(ids)].filter(j=>j>=0&&inR(j,K)).map(j=>[j,LIGHT.includes(j)&&K>=2?2:1])}
+function aiAkt(){if(KI()<0){$("#aih").textContent="Pilih kelas dulu agar rekomendasi bisa dibuat.";$("#aiA").checked=false;return false}setAkt(recAkt());$("#aiA").checked=true;$("#aih").textContent="Dipilihkan otomatis sesuai kelas, mata pelajaran/tema, dan materi. Ubah pilihan mana pun untuk mengaturnya sendiri.";return true}
+function clearAkt(){setAkt([]);$("#akx").value="";$("#aih").textContent="Centang agar jenis aktivitas dan jumlahnya dipilihkan otomatis sesuai kelas, mata pelajaran/tema, dan materi."}
+function aiPage(){const K=KI();if(K<0){$("#aiph").textContent="Pilih kelas dulu agar rekomendasi bisa dibuat.";$("#aiP").checked=false;return false}
+const s=selAkt(),T=s.reduce((a,x)=>a+x[1],0),has=a=>s.some(([j])=>a.includes(j)),mp=$("#mp").value,w=s.reduce((a,[j,n])=>a+n*(HEAVY.includes(j)||K<2?1:.5),0),col=has([3,31]),txt=has([33,34,35,45]);
+const v={gv:K<2?"Kartun chibi ceria":K<4?"Kartun buku pelajaran":mp=="IPAS"?"Infografis modern":"Flat vector modern",gy:(K<2||col||!txt)?"b":"p",idn:K<1?"Nama":"Nama, Kelas & Tanggal",br:"n",bd:(T>=4||w>=3)?"y":"n",pg:T?Math.min(T,Math.max(1,Math.ceil(w))):""};
+$("#gv").value=v.gv;$("#gy").value=v.gy;$("#idn").value=v.idn;$("#br").value=v.br;$("#sp").checked=v.bd=="y";$("#pg").value=v.pg;$("#kunci").checked=v.bd=="y";$$(".bl").forEach(x=>x.checked=v.gy=="b"&&has([31,3]));
+$("#aiP").checked=true;$("#aiph").textContent="Dipilihkan otomatis sesuai kelas, tema, dan aktivitas yang dipilih. Ubah pilihan mana pun untuk mengaturnya sendiri.";
+$("#blk").classList.toggle("on",v.gy=="b");$("#brb").classList.remove("on");return true}
+function clearPage(){["gv","gy","idn","br","pg"].forEach(i=>$("#"+i).value="");$("#sp").checked=false;$("#kunci").checked=false;$$(".bl").forEach(x=>x.checked=false);$("#aiph").textContent="Centang agar pengaturan halaman dipilihkan otomatis sesuai kelas, tema, dan aktivitas yang dipilih.";["blk","brb"].forEach(i=>$("#"+i).classList.remove("on"))}
+const PSET=["gv","gy","idn","br","brt","sp","pg","kunci"],CTX=["usia","mp","tp","tm","tema","mt","mlk"];
+function aiFlow(e){const t=e.target,id=(t&&t.id)||"",cl=t&&t.classList;if(!cl)return;
+if(id=="aiA"){if(t.checked){if(!aiAkt())return}else clearAkt();if($("#aiP").checked)aiPage();return}
+if(id=="aiP"){if(t.checked){if(!aiPage())t.checked=false}else clearPage();return}
+if(cl.contains("ak")||cl.contains("nm")||id=="akl"||id=="akx"){if(cl.contains("ak"))t.closest(".ar").querySelector(".stp").hidden=!t.checked;if($("#aiA").checked){$("#aiA").checked=false;$("#aih").textContent="Pilihan diubah manual, jadi Rekomendasi AI dimatikan."}if($("#aiP").checked)aiPage();return}
+if(CTX.includes(id)){if($("#aiA").checked)aiAkt();if($("#aiP").checked)aiPage();return}
+if(PSET.includes(id)||cl.contains("bl")){if($("#aiP").checked){$("#aiP").checked=false;$("#aiph").textContent="Pengaturan diubah manual, jadi Rekomendasi AI dimatikan."}}}
+document.addEventListener("click",e=>{const b=e.target.closest(".spn button");if(!b)return;const i=b.closest(".spn").querySelector("input"),cur=i.value===""?+(i.dataset.auto||1):+i.value;i.value=Math.max(+i.min||1,Math.min(+i.max||99,cur+ +b.dataset.d));i.dispatchEvent(new Event("input",{bubbles:true}))});
+/* materi sumber */
+const lib=u=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${u}"]`))return ok();const x=document.createElement("script");x.src=u;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
+function fitPg(){const h=[...document.querySelectorAll("h3.sh")].find(x=>x.textContent.trim()=="Jumlah Halaman Isi"),p=document.querySelector(".pgs");if(!h||!p)return;const r=document.createRange();r.selectNodeContents(h);const w=Math.ceil(r.getBoundingClientRect().width);if(w>0)p.style.width=w+"px"}
+function mtInit(){$("#mup").onclick=()=>$("#mf").click();$("#mf").onchange=async()=>{const f=$("#mf").files[0];if(!f)return;const n=f.name.toLowerCase(),S=$("#mfs");S.textContent="Membaca "+f.name+"...";let t="";
+try{if(/\.(txt|md)$/.test(n))t=await f.text();
+else if(n.endsWith(".docx")){await lib("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js");t=(await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+else if(n.endsWith(".pdf")){await lib("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";const d=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;for(let p=1;p<=Math.min(d.numPages,30);p++){const c=await(await d.getPage(p)).getTextContent();t+=c.items.map(x=>x.str).join(" ")+"\n"}}
+else{S.textContent="Format .doc lama tidak bisa dibaca. Simpan sebagai .docx atau PDF, lalu unggah lagi.";return}}
+catch(err){S.textContent="Gagal membaca file. Pustaka pembaca dimuat dari internet; periksa koneksi atau tempel teksnya manual.";return}
+t=t.replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim();if(!t){S.textContent="Tidak ada teks yang terbaca (mungkin PDF hasil scan/gambar).";return}
+$("#mt").value=t.slice(0,6000);S.textContent=`${f.name}: ${t.length.toLocaleString("id-ID")} karakter terbaca`+`; ${Math.min(t.length,3000).toLocaleString("id-ID")} karakter pertama disisipkan ke prompt.`;$("#mt").dispatchEvent(new Event("input",{bubbles:true}))};
+$("#mx").onclick=()=>{$("#mt").value="";$("#mf").value="";$("#mfs").textContent="";$("#mt").dispatchEvent(new Event("input",{bubbles:true}))}}
+/* soal terhitung (kunci jawaban pasti benar) */
+const hs=s=>{let h=1779033703^s.length;for(let k=0;k<s.length;k++){h=Math.imul(h^s.charCodeAt(k),3432918353);h=h<<13|h>>>19}return h>>>0};
+const mk=s=>{let a=hs(s);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+const NM=["Ani","Budi","Citra","Dedi","Eka","Fajar","Gita","Hana"],OB=["apel","buku","kelereng","pensil","permen","kue","bola","stiker"],ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const DET={
+1:c=>{const r=mk(`b${c.T}${c.I}${c.v}`),n=c.I<1?4:5,mx=[10,15,20,20,20,20][c.I],qs=[],an=[];for(let k=0;k<n;k++){const q=ri(r,1,mx),o=OB[ri(r,0,OB.length-1)];qs.push(`kotak ${k+1}: ${q} ${o}`);an.push(`${k+1}) ${q}`)}return{t:"Berhitung",x:["Berapa jumlahnya?"],ans:an.join(", "),d:`${n} kotak bernomor; setiap kotak berisi gambar benda dengan jumlah TEPAT: ${qs.join("; ")}; di bawah tiap kotak ada kotak kosong untuk menulis jumlahnya; benda tersebar rapi dan mudah dihitung.`}},
+16:c=>{const r=mk(`p${c.T}${c.I}${c.v}`),qs=[],an=[];for(let k=0;k<4;k++){const st=ri(r,1,c.I<2?3:c.I<4?10:25),s0=ri(r,1,20),dn=c.I>=3&&r()<.4,s=dn?s0+st*5:s0,q=Array.from({length:6},(_,m)=>dn?s-st*m:s+st*m),ix=[1,2,3,4,5].sort(()=>r()-.5).slice(0,2).sort((x,y)=>x-y);qs.push(q.map((v,m)=>ix.includes(m)?"___":v).join(", "));an.push(`${k+1}) ${ix.map(m=>q[m]).join(" dan ")}`)}return{t:"Pola Bilangan",x:["Lengkapi pola bilangan."].concat(qs),ans:an.join(", "),d:`4 soal pola bilangan bernomor, tulis PERSIS: ${qs.map((q,k)=>`${k+1}) ${q}`).join("; ")}; setiap ___ adalah kotak kosong untuk diisi; hiasan kecil bertema ${c.T}.`}},
+19:c=>{const r=mk(`t${c.T}${c.I}${c.v}`),mx=[10,20,100,500,1000,10000][c.I],n=c.I<2?5:6,qs=[],an=[];for(let k=0;k<n;k++){let q,v;if(r()<.5){const a=ri(r,1,mx-1),b=ri(r,1,mx-a);q=`${a} + ${b} = ___`;v=a+b}else{const a=ri(r,2,mx),b=ri(r,1,a-1);q=`${a} - ${b} = ___`;v=a-b}qs.push(q);an.push(`${k+1}) ${v}`)}return{t:"Tambah dan Kurang",x:qs,ans:an.join(", "),d:`${n} soal tambah dan kurang bernomor dalam kotak rapi, tulis PERSIS: ${qs.map((q,k)=>`${k+1}) ${q}`).join("; ")}; setiap ___ adalah kotak jawaban kosong; hiasan kecil bertema ${c.T}.`}},
+29:c=>{const r=mk(`w${c.T}${c.I}${c.v}`),st=c.I<1?[0]:c.I<2?[0,30]:[0,5,10,15,20,25,30,35,40,45,50,55],qs=[],an=[];for(let k=0;k<4;k++){const h=ri(r,1,12),m=st[ri(r,0,st.length-1)],t=String(h).padStart(2,"0")+"."+String(m).padStart(2,"0");qs.push(`jam ${k+1} pukul ${t}`);an.push(`${k+1}) ${t}`)}return{t:"Mengenal Waktu",x:["Pukul berapa?","Pukul : ..  .."],ans:an.join(", "),d:`4 jam dinding analog bernomor dengan angka 1-12 jelas; jarum pendek (jam) dan jarum panjang (menit) HARUS tepat menunjukkan: ${qs.join("; ")}; di bawah tiap jam ada kotak kosong "Pukul : ..  ..".`}},
+36:c=>{const r=mk(`s${c.T}${c.I}${c.v}`),n=c.I<2?2:3,mx=[10,20,50,200,500,1000][c.I],qs=[],an=[];for(let k=0;k<n;k++){const i1=ri(r,0,NM.length-1),nm=NM[i1],n2=NM[(i1+ri(r,1,3))%NM.length],ob=OB[ri(r,0,OB.length-1)],op=c.I>=2?ri(r,0,2):ri(r,0,1);let q,v;if(op==0){const a=ri(r,1,mx-1),b=ri(r,1,mx-a);q=`${nm} punya ${a} ${ob}. ${n2} memberi ${b} ${ob} lagi. Berapa ${ob} ${nm} sekarang?`;v=a+b}else if(op==1){const a=ri(r,2,mx),b=ri(r,1,a-1);q=`${nm} punya ${a} ${ob}, lalu memberikan ${b} ${ob} kepada ${n2}. Berapa sisa ${ob} ${nm}?`;v=a-b}else{const a=ri(r,2,c.I<4?8:12),b=ri(r,2,c.I<4?8:12);q=`Ada ${a} kotak. Setiap kotak berisi ${b} ${ob}. Berapa jumlah ${ob} seluruhnya?`;v=a*b}qs.push(q);an.push(`${k+1}) ${v}`)}return{t:"Soal Cerita Matematika",x:["Diketahui","Ditanya","Jawab"].concat(qs),ans:an.join(", "),d:`${n} soal cerita bernomor; tiap soal punya gambar situasi kecil, kalimat soal PERSIS: ${qs.map((q,k)=>`${k+1}) "${q}"`).join(" ")}, dan kotak "Diketahui", "Ditanya", "Jawab" yang kosong.`}},
+37:c=>{const r=mk(`m${c.T}${c.I}${c.v}`),qs=[],an=[];for(let k=0;k<6;k++){let a,b,q,v;if(c.I<2){a=[2,3,4,5,10][ri(r,0,4)];b=ri(r,1,5)}else if(c.I<4){a=ri(r,2,10);b=ri(r,2,10)}else{a=ri(r,12,99);b=ri(r,2,9)}if(k%2==1&&c.I>=2){q=`${a*b} : ${b} = ___`;v=a}else{q=`${a} × ${b} = ___`;v=a*b}qs.push(q);an.push(`${k+1}) ${v}`)}return{t:"Perkalian dan Pembagian",x:qs,ans:an.join(", "),d:`6 soal bernomor dalam kotak rapi, tulis PERSIS: ${qs.map((q,k)=>`${k+1}) ${q}`).join("; ")}; setiap ___ adalah kotak jawaban kosong; hiasan kecil bertema ${c.T}.`}}};
 /* ===== Paket siap pakai: [kelas, mapel atau "~" tema umum, topik, aktivitas] ===== */
 const GVD=["Kartun chibi ceria","Watercolor lembut","Kartun buku pelajaran","Flat vector modern","Infografis modern","Infografis modern"],SH={"Pendidikan Agama dan Budi Pekerti":"Agama","Pendidikan Pancasila":"Pancasila","Seni (Musik, Rupa, Teater, Tari)":"Seni","Koding dan Kecerdasan Artifisial (pilihan)":"Koding dan KA","Kokurikuler (Profil Lulusan)":"Kokurikuler"};
 const PRE=[
@@ -572,7 +645,8 @@ function preList(q){const T=q.toLowerCase().split(/\s+/).filter(Boolean),el=$("#
 el.innerHTML=(T.length?"":'<option value="">Pilih paket siap pakai...</option>')+(n?h:'<option value="" disabled>Tidak ada paket yang cocok</option>');
 if(T.length&&n)el.size=Math.min(8,n+g);else el.removeAttribute("size");
 $("#prn").textContent=T.length?(n?n+" paket ditemukan.":"Tidak ada paket yang cocok."):PRE.length+" paket tersedia."}
-function applyPre(v){if(v==="")return;const p=PRE[+v];$("#usia").selectedIndex=p[0];fillMp();fillGy();renderAkt();if(p[1]=="~"){$("#mp").value="";fillTp();$("#tm").value=p[2]}else{$("#mp").value=p[1];fillTp();$("#tp").value=p[2]}$$(".ak").forEach(c=>c.checked=p[3].some(n=>c.value.startsWith(n)));$("#akl").checked=false;$("#bd").value="y";$("#jml").value=p[3].length;$("#kunci").checked=true;$("#gy").value="b";$("#gv").value=GVD[p[0]];document.dispatchEvent(new Event("input"))}
+function applyPre(v){if(v===""||v==null)return;const p=PRE[+v];$("#usia").selectedIndex=p[0]+1;fillMp();fillGy();renderAkt();if(p[1]=="~"){$("#mp").value="";fillTp();$("#tm").value=p[2]}else{$("#mp").value=p[1];fillTp();$("#tp").value=p[2]}
+setAkt(p[3].map(n=>{const j=AK.findIndex(a=>a.startsWith(n));return[j,LIGHT.includes(j)&&p[0]>=2?2:1]}));$("#aiA").checked=true;$("#aih").textContent="Dipilihkan otomatis oleh paket ini. Ubah pilihan mana pun untuk mengaturnya sendiri.";aiPage();document.dispatchEvent(new Event("input"))}
 function pre(){preList("");
 $("#pre").onchange=()=>{const v=$("#pre").value;if(v==="")return;applyPre(v);$("#prs").value="";preList("");$("#pre").value=v};
 $("#prs").oninput=()=>preList($("#prs").value);
@@ -586,7 +660,7 @@ const c=Math.min(40,Math.floor(560/n)),m=28,S=n*c+2*m;let p="";
 for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=m+x*c,Y=m+y*c,q=w[y][x];if(q[0]&&!(x==0&&y==0))p+=`M${X} ${Y}h${c}`;if(q[3])p+=`M${X} ${Y}v${c}`;if(y==n-1&&q[2]&&x<n-1)p+=`M${X} ${Y+c}h${c}`;if(x==n-1&&q[1])p+=`M${X+c} ${Y}v${c}`}
 let k=[n-1,n-1],pts=[];while(k){pts.push(`${m+k[0]*c+c/2},${m+k[1]*c+c/2}`);k=par[k[0]+","+k[1]]}
 return wrapSvg(S,S,`<path d="${p}" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none"/><text x="${m}" y="${m-8}" font-size="15" font-weight="700">MULAI</text><text x="${S-m}" y="${S-8}" font-size="15" font-weight="700" text-anchor="end">SELESAI</text><polyline class="kj" points="${pts.join(" ")}" stroke="#d93a3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`)}
-function ws(L){const W=L.map(x=>x[0]),n=Math.max(parseInt(AGE[$("#usia").selectedIndex].gr),...W.map(x=>x.length)),g=Array.from({length:n},()=>Array(n).fill("")),ok=[],bad=[],hl=[];
+function ws(L){const W=L.map(x=>x[0]),n=Math.max(parseInt(AGE[Math.max(0,KI())].gr),...W.map(x=>x.length)),g=Array.from({length:n},()=>Array(n).fill("")),ok=[],bad=[],hl=[];
 W.forEach(a=>{let done=0;for(let t=0;t<300&&!done;t++){const d=rnd(2)?[1,0]:[0,1],x=rnd(n),y=rnd(n);if(x+d[0]*(a.length-1)>=n||y+d[1]*(a.length-1)>=n)continue;let f=1;for(let i=0;i<a.length;i++){const c=g[y+d[1]*i][x+d[0]*i];if(c&&c!=a[i])f=0}if(f){for(let i=0;i<a.length;i++)g[y+d[1]*i][x+d[0]*i]=a[i];ok.push(a);hl.push([x,y,d,a.length]);done=1}}if(!done)bad.push(a)});
 const A="ABCDEFGHIJKLMNOPRSTUW";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(!g[y][x])g[y][x]=A[rnd(A.length)];
 GM=bad.length?"Tidak muat di kisi: "+bad.join(", "):"";const c=34,m=16,gh=n*c+2*m,cols=3,rows=Math.ceil(ok.length/cols),H=gh+rows*26+24;let b=`<rect x="${m}" y="${m}" width="${n*c}" height="${n*c}" fill="none" stroke="#000" stroke-width="3"/>`;
@@ -621,14 +695,14 @@ $("#gkp").onclick=()=>{if(!GK)return;const w=window.open("","_blank");if(!w){$("
 
 let PG=[];const RT={},VAR=["VARIASI 1: ulangi lembar ini dengan komposisi berbeda: ganti semua gambar dan objek, tata letak lebih sederhana, elemen lebih besar dan jarak antar elemen lebih lega.","VARIASI 2: perbaiki kesalahan umum: pastikan jumlah objek, nomor, dan huruf tepat sesuai instruksi; tidak ada tulisan selain daftar teks; semua kotak jawaban kosong dan cukup besar.","VARIASI 3: gunakan sudut pandang dan objek berbeda, kurangi jumlah elemen sekitar 30%, latar putih bersih, satu gaya garis saja."];
 function build(){
-const po=val("gy")=="p",bl=po?[]:$$(".bl:checked").map(x=>x.value.split(" (")[0]);
-const I=$("#usia").selectedIndex,a=AGE[I],A=I?3:2,gv=GV.find(g=>g[0]==$("#gv").value)||GV[0],mpv=$("#mp").value,ENG=mpv=="Bahasa Inggris",MP=mpv?(mpv.startsWith("Kokurikuler")?` Kegiatan kokurikuler (Kurikulum Merdeka, Fase ${"ABC"[a.f]}) berbasis pembelajaran bermakna yang menguatkan dimensi Profil Lulusan; isi sesuai usia kelas ini.`:` Mata pelajaran: ${mpv} (Kurikulum Merdeka, Fase ${"ABC"[a.f]}); isi akademik harus sesuai capaian pembelajaran kelas ini.`):"";
-const T=own()=="__own"?($("#tema").value.trim()||"[isi tema]"):(own()||"[pilih tema]");
+const po=val("gy")=="p",bl=val("gy")=="b"?$$(".bl:checked").map(x=>x.value.split(" (")[0]):[];
+const I=KI(),a=AGE[Math.max(I,0)],A=I>0?3:2,gv=GV.find(g=>g[0]==$("#gv").value)||GV[0],mpv=$("#mp").value,ENG=mpv=="Bahasa Inggris",MP=mpv?(mpv.startsWith("Kokurikuler")?` Kegiatan kokurikuler (Kurikulum Merdeka, Fase ${"ABC"[a.f]}) berbasis pembelajaran bermakna yang menguatkan dimensi Profil Lulusan; isi sesuai usia kelas ini.`:` Mata pelajaran: ${mpv} (Kurikulum Merdeka, Fase ${"ABC"[a.f]}); isi akademik harus sesuai capaian pembelajaran kelas ini.`):"";
+const MLK=$("#mlk").checked,MT=($("#mt").value||"").trim(),mtT=(MT.split(/\n/).map(x=>x.trim()).find(x=>x.length>3)||"").slice(0,60),T=own()=="__own"?($("#tema").value.trim()||"[isi tema]"):(own()||mtT||"[pilih tema]");
 if(document.activeElement.id=="akx"&&$("#akx").value.trim())$("#akl").checked=true;
-const ak=$$(".ak:checked").map(x=>AK.indexOf(x.value));if($("#akl").checked)ak.push(32);
+syncStp();const ak=selAkt();if($("#akl").checked)ak.push([32,1]);
 const br=val("br")=="y"?($("#brt").value.trim()||"[isi teks branding]"):"";
-const bd=val("bd")=="y",jml=Math.max(1,+$("#jml").value||1),brn=br,kunci=bd&&$("#kunci").checked;
-const iv=$("#idn").value;
+const bd=$("#sp").checked,brn=br,kunci=$("#kunci").checked;
+const iv=$("#idn").value||"Tanpa kolom";
 const idTx=iv=="Tanpa kolom"?[]:["Nama : ........"].concat(iv.includes("Kelas")?["Kelas : ........"]:[],iv.includes("Tanggal")?["Tanggal : ........"]:[]);
 const idt=idTx.length?`Kolom identitas di kiri atas: kotak bulat berbingkai biru dengan avatar kartun kecil, berisi teks ${idTx.map(s=>`"${s}"`).join(" dan ")}.`:"Tanpa kolom identitas.";
 const gaya=po?"Hitam-putih line art, garis tebal, tanpa warna isi, latar putih bersih, hemat tinta.":"Border warna-warni di tepi halaman, ilustrasi full color cerah, hiasan awan, rumput hijau, dan bunga putih di pinggir; area aktivitas tetap putih bersih agar mudah ditulis.";
@@ -639,21 +713,30 @@ const wrap=(body,tx)=>`Buat SATU gambar LKPD (Lembar Kerja Peserta Didik) untuk 
 Tema: ${T}. Kelas/usia: ${a.l}; kemampuan: ${a.d}.${MP}
 Gaya ilustrasi: ${gv[1]}. ${gaya}
 ${idt}
-${body}
+${body}${MLK?`
+MATERI SUMBER: file materi dilampirkan bersama prompt ini; gunakan lampiran itu sebagai satu-satunya dasar isi soal dan bacaan, jangan menambah fakta di luar lampiran.`:MT?`
+MATERI SUMBER (dasar isi soal dan bacaan; jangan menambah fakta di luar materi ini): «${MT.replace(/\s+/g," ").slice(0,3000)}»`:""}
 ${foot}
 Teks yang boleh muncul di gambar (${ENG?"kosakata Bahasa Inggris, instruksi Bahasa Indonesia baku":"Bahasa Indonesia baku"}, ejaan persis seperti tertulis, huruf besar dan mudah dibaca, ${FR?"teks soal dan bacaan boleh ditulis sesuai instruksi halaman dengan fakta akurat, tanpa tulisan lain di luar itu":"jangan menambah tulisan lain"}): ${tx.map(s=>`"${s}"`).join(" ; ")}`.replace(/\n\n/g,"\n");
 const pages=[];
-const add=(title,body,tx)=>pages.push({title,text:wrap(body,[...tx,...idTx,...(br?[br]:[])])+(RT[title]?"\n"+VAR[(RT[title]-1)%VAR.length]:"")});
+const add=(title,body,tx)=>{let t=title,k=2;while(pages.some(p=>p.title==t))t=`${title} (${k++})`;pages.push({title:t,text:wrap(body,[...tx,...idTx,...(br?[br]:[])])+(RT[t]?"\n"+VAR[(RT[t]-1)%VAR.length]:"")})};
 const lt=T.replace(/[^A-Za-z]/g,"").toUpperCase()||"A";
-const list=ak.length?(bd?Array.from({length:jml},(_,i)=>[ak[i%ak.length],Math.floor(i/ak.length)]):ak.map(i=>[i,0])):[];
+const items=[];if(I>=0)ak.forEach(([i,n])=>{for(let j=0;j<n;j++)items.push([i,j])});
+const TT=items.length,reqP=Math.max(0,+$("#pg").value||0),NP=TT?Math.min(reqP||TT,TT):0,groups=[];{let o=0;for(let p=0;p<NP;p++){const sz=Math.floor(TT/NP)+(p<TT%NP?1:0);groups.push(items.slice(o,o+sz));o+=sz}}$("#pg").dataset.auto=TT;
 if(bd){const ben=["Mengenal "+T,"Melatih Berpikir","Menambah Pengetahuan","Menumbuhkan Kreativitas"],tt="LKPD "+T,bj="Untuk "+a.u;
 add("Sampul",`HALAMAN SAMPUL: judul "${tt}" di papan kayu dengan pita; lencana usia "${bj}"; ilustrasi tokoh atau tema ${T} besar di tengah; kolom nama; 4 ikon manfaat berjajar di bawah dengan label ${ben.map(s=>`"${s}"`).join(", ")}; ${brn?`logo brand di kanan atas bertuliskan "${brn}"`:"tanpa logo brand"}.`,[tt,bj,...ben,...(brn?[brn]:[])])}
-list.forEach(([i,v])=>{const c={T,A,a,I,po,bl,v,L:lt[v%lt.length]},r=ACT[i](c);FR=r.fr?1:0;
-add(AK[i].split(" (")[0]+(v?` (variasi ${v+1})`:""),`HALAMAN: ${r.t}. Tata letak: ${r.d}${v?" Gunakan gambar, susunan, dan huruf atau angka yang berbeda dari halaman sebelumnya.":""}`,[r.t,...r.x])});
-FR=0;if(kunci&&list.length)add("Kunci Jawaban",`HALAMAN KUNCI JAWABAN untuk guru dan orang tua: judul "Kunci Jawaban", subjudul "Untuk Guru dan Orang Tua"; kisi miniatur ${list.length} halaman isi bernomor, jawaban ditandai ${po?"garis tebal":"warna merah"}: ${list.map(([i],n)=>`Halaman ${n+1} (${AK[i].split(" (")[0]})`).join("; ")}. Halaman tanpa jawaban pasti (mewarnai, kreativitas) cukup diberi tulisan "bebas".`,["Kunci Jawaban","Untuk Guru dan Orang Tua",...list.map((_,n)=>"Halaman "+(n+1)),"bebas"]);
+const keyRows=[];
+groups.forEach((g,pi)=>{const rs=g.map(([i,j])=>{const c={T,A,a,I,po,bl,v:j,L:lt[j%lt.length]};return{i,j,r:DET[i]?DET[i](c):ACT[i](c)}});FR=rs.some(x=>x.r.fr)?1:0;
+const nm=[...new Set(rs.map(x=>AK[x.i].split(" (")[0]))];let title,body,tx;
+if(rs.length==1){const{j,r}=rs[0];title=nm[0]+(j?` (variasi ${j+1})`:"");body=`HALAMAN: ${r.t}. Tata letak: ${r.d}${j?" Gunakan gambar, susunan, dan huruf atau angka yang berbeda dari halaman sebelumnya.":""}`;tx=[r.t,...r.x]}
+else{title=nm.length>2?nm.slice(0,2).join(" + ")+` +${nm.length-2} lain`:nm.join(" + ");const cn={};body=`HALAMAN GABUNGAN berisi ${rs.length} bagian bernomor dalam SATU halaman; bagi ruang secara rapi dan ringkas tiap bagian agar semuanya muat. `+rs.map(({i,r},n)=>{cn[i]=(cn[i]||0)+1;return`Bagian ${n+1}: ${r.t}. ${r.d}${cn[i]>1?" (isi berbeda dari bagian lain yang sejenis)":""}`}).join(" ");tx=rs.flatMap(({r})=>[r.t,...r.x])}
+add(title,body,[...new Set(tx)]);rs.forEach(({i,r})=>keyRows.push({p:pi+1,n:AK[i].split(" (")[0],ans:r.ans,i}))});
+FR=0;if(kunci&&keyRows.length){FR=1;const rows=keyRows.map(k=>`Halaman ${k.p} (${k.n}): ${k.ans?k.ans:FREEI.includes(k.i)?"jawaban bebas":`ikuti soal pada gambar halaman ${k.p} yang dilampirkan`}`);
+add("Kunci Jawaban",`HALAMAN KUNCI JAWABAN untuk guru dan orang tua: judul "Kunci Jawaban", subjudul "Untuk Guru dan Orang Tua"; daftar rapi per halaman${po?"":", jawaban ditandai warna merah"}: ${rows.join("; ")}. ATURAN AKURASI: tulis jawaban PERSIS seperti di atas; untuk baris "ikuti soal pada gambar halaman N", lampirkan gambar halaman N yang sudah jadi bersama prompt ini lalu salin jawaban dari soal yang tertera di sana; jangan membuat soal atau jawaban baru; tulis "-" bila tidak pasti.`,["Kunci Jawaban","Untuk Guru dan Orang Tua",...keyRows.map(k=>"Halaman "+k.p),...keyRows.map(k=>k.ans).filter(Boolean),"jawaban bebas","-"])}
 PG=pages;
-$("#cnt").textContent=pages.length?`${pages.length} prompt: 1 prompt = 1 halaman. Salin satu per satu.`:"Pilih minimal satu jenis aktivitas.";
-gkShow(ak);{const h=ak.filter(i=>[4,10,22,23].includes(i)).map(i=>AK[i].split(" (")[0]),m=ak.some(i=>[1,13,14,19].includes(i));$("#gkn").textContent=(h.length?"⚠️ "+h.join(", ")+": sulit dibuat benar oleh AI gambar. Pakai Generator Kode di bawah. ":"")+(m?"Periksa jumlah dan nomor hasil AI sebelum dicetak.":"")}
+$("#cnt").textContent=pages.length?`${pages.length} prompt: 1 prompt = 1 halaman. Salin satu per satu.`:(I<0?"Pilih kelas dan minimal satu jenis aktivitas.":"Pilih minimal satu jenis aktivitas.");
+$("#pgh").textContent=TT?`Total ${TT} aktivitas menjadi ${NP} halaman isi`+(NP&&TT>NP?` (sekitar ${Math.ceil(TT/NP)} aktivitas per halaman)`:"")+(reqP>TT?`. Jumlah halaman dibatasi ${TT}, sesuai total aktivitas.`:"."):"Kosong = otomatis (satu halaman per aktivitas).";
+const aki=ak.map(x=>x[0]);gkShow(aki);{const h=aki.filter(i=>[4,10,22,23].includes(i)).map(i=>AK[i].split(" (")[0]),m=aki.some(i=>[1,13,14,19].includes(i));$("#gkn").textContent=(h.length?"⚠️ "+h.join(", ")+": sulit dibuat benar oleh AI gambar. Pakai Generator Kode di bawah. ":"")+(m?"Periksa jumlah dan nomor hasil AI sebelum dicetak.":"")}
 $("#cards").innerHTML=pages.map((p,i)=>`<div class="pg"><h3>Halaman ${i+1}: ${esc(p.title)}</h3><textarea readonly rows="8" aria-label="Prompt halaman ${i+1}">${esc(p.text)}</textarea><button data-i="${i}">Salin halaman ${i+1}</button><button class="alt" data-r="${i}">Prompt ini gagal, coba lagi</button></div>`).join("")}
 let CN=0;try{CN=+localStorage.getItem("wg_cnt")||0}catch(e){}
 const shw=()=>{$("#cn").textContent=CN.toLocaleString("id-ID")},bump=n=>{CN+=n;try{localStorage.setItem("wg_cnt",CN)}catch(e){}shw()};
@@ -665,8 +748,8 @@ const allTxt=()=>PG.map((p,i)=>`===== HALAMAN ${i+1}: ${p.title} =====\n${p.text
 $("#cards").onclick=e=>{const b=e.target.closest("button[data-i]");if(b)cpy(PG[+b.dataset.i].text,1).then(ok=>{if(!ok){const x=b.closest(".pg").querySelector("textarea");if(x){x.focus();x.select()}}});const r=e.target.closest("button[data-r]");if(r){const t=PG[+r.dataset.r].title;RT[t]=(RT[t]||0)+1;build();$("#st").textContent="Variasi baru untuk halaman "+(+r.dataset.r+1)}};
 $("#cp").onclick=()=>cpy(allTxt(),PG.length);
 $("#dl").onclick=()=>{const a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(allTxt());a.download="prompt-lkpd.txt";a.click();bump(PG.length)};
-document.addEventListener("input",e=>{if(e.target.id=="usia"){fillMp();fillGy();renderAkt()}if(e.target.id=="mp")fillTp();$("#tb").classList.toggle("on",own()=="__own");$("#blk").classList.toggle("on",val("gy")=="b");$("#brb").classList.toggle("on",val("br")=="y");$("#bdb").classList.toggle("on",val("bd")=="y");build()});
-$("#usia").innerHTML=AGE.map((a,i)=>`<option${i==2?" selected":""}>${a.l}</option>`).join("");fillMp();fillGy();renderAkt();pre();gkMode();build();shw();
+document.addEventListener("input",e=>{if(e.target.id=="usia"){fillMp();fillGy();renderAkt()}if(e.target.id=="mp")fillTp();aiFlow(e);$("#tb").classList.toggle("on",own()=="__own");$("#blk").classList.toggle("on",val("gy")=="b");$("#brb").classList.toggle("on",val("br")=="y");build()});
+$("#usia").innerHTML='<option value="">Pilih kelas...</option>'+AGE.map(a=>`<option>${a.l}</option>`).join("");fillMp();fillGy();renderAkt();pre();gkMode();mtInit();fitPg();build();shw();if(document.fonts)document.fonts.ready.then(fitPg);addEventListener("resize",fitPg);
 </script>
 <div id="yt"><button id="yts" aria-label="Buka video tutorial" title="Video tutorial"><svg viewBox="0 0 30 22"><rect width="30" height="22" rx="6" fill="#ff2d2d"/><path d="M12 6.5v9l8-4.5z" fill="#fff"/></svg></button>
 <div id="ytw" role="dialog" aria-label="Video tutorial"><div class="ytb"><b>Video Tutorial</b><button class="alt" id="ytn" aria-label="Perkecil" title="Perkecil"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="alt" id="ytm" aria-label="Perbesar" title="Perbesar"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button><button class="alt" id="ytx" aria-label="Tutup" title="Tutup"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ytv" id="ytv"></div></div></div>
